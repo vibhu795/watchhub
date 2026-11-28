@@ -720,32 +720,6 @@
     return true;
   }
 
-  function initTrending() {
-    const section = $("trending");
-    const rail = $("trending-rail");
-    if (!section || !rail) return;
-
-    function renderTrending() {
-      const hotList = watches.filter((w) => w.hot && isInStock(w));
-      rail.innerHTML = "";
-      section.hidden = hotList.length === 0;
-      if (!hotList.length) return;
-      hotList.forEach((watch) => {
-        rail.appendChild(createWatchCard(watch, "(max-width: 639px) 68vw, 280px", false));
-      });
-      syncHeartButtons();
-    }
-
-    $("view-all-hot-btn")?.addEventListener("click", () => {
-      const hotPill = document.querySelector('#filter-pills .filter-pill[data-filter="hot"]');
-      hotPill?.click();
-      $("collection")?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-
-    window.addEventListener("store:catalog-changed", renderTrending);
-    renderTrending();
-  }
-
   function initGrid() {
     const grid = $("watch-grid");
     if (!grid) return;
@@ -1335,7 +1309,6 @@
 
   initHeaderAndFooter();
   initHeroCarousel();
-  initTrending();
   initGrid();
   initReviews();
   initPhotoGallery();

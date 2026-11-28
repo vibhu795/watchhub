@@ -767,49 +767,6 @@ textarea {
   }
 }
 
-/* Trending Now Rail */
-.trending {
-  padding-top: 68px;
-  padding-bottom: 12px;
-}
-
-.section-header--row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 14px;
-  text-align: left;
-  margin-bottom: 28px;
-}
-
-.trending-rail {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(210px, 68vw);
-  gap: 16px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: 8px;
-  scrollbar-width: none;
-}
-
-.trending-rail::-webkit-scrollbar {
-  display: none;
-}
-
-.trending-rail .watch-card {
-  scroll-snap-align: start;
-}
-
-@media (min-width: 640px) {
-  .trending-rail {
-    grid-auto-columns: minmax(220px, 248px);
-    gap: 20px;
-  }
-}
-
 .hot-pill {
   padding: 7px 12px;
   border: 1px solid var(--border-subtle);
