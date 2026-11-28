@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Admin Panel — Watch Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="site-config.js"></script>
+  <script defer src="watches.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <header class="nav" role="banner">
+    <div class="nav__bar">
+      <a href="index.html" class="nav__brand" aria-label="Watch Hub storefront">
+        <picture class="nav__logo-pic"><source type="image/webp" srcset="images/logo.webp"><img src="images/logo.png" alt="Watch Hub" class="nav__logo" width="240" height="160"></picture>
+      </a>
+      <span class="admin-badge" id="admin-conn-badge" hidden>Not connected</span>
+      <div class="nav__actions">
+        <a href="index.html" class="btn-pill btn-pill--sm btn-pill--ghost">Storefront</a>
+        <button type="button" class="btn-pill btn-pill--sm" id="open-add-watch" hidden>+ Add watch</button>
+        <button type="button" class="btn-pill btn-pill--sm btn-pill--ghost" id="admin-logout-btn" hidden>Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <!-- Protected Admin Login Gate -->
+      <section id="admin-login-gate" class="surface-card admin-login-card">
+        <p class="admin-login__eyebrow">RESTRICTED ACCESS</p>
+        <h1 class="page-title" style="font-size:clamp(26px,4vw,34px);margin-bottom:8px">Admin Sign In</h1>
+        <p class="page-lead" style="margin-bottom:20px;font-size:15px">Enter your Admin ID and Password to track overall website analytics, orders, and inventory.</p>
+
+        <div class="banner banner--error" id="admin-login-error" role="alert" hidden>
+          <span id="admin-login-error-text"></span>
+        </div>
+
+        <form id="admin-login-form" class="form-grid" novalidate>
+          <div class="field">
+            <label class="field__label" for="admin-login-id">Admin ID</label>
+            <input class="field__input" id="admin-login-id" type="text" placeholder="Enter Admin ID" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="admin-login-pass">Password</label>
+            <div class="admin-pass-wrap">
+              <input class="field__input" id="admin-login-pass" type="password" placeholder="Enter Password" autocomplete="current-password" required>
+              <button type="button" class="admin-pass-toggle" id="toggle-pass-vis" aria-label="Show password">Show</button>
+            </div>
+          </div>
+          <button type="submit" class="btn-pill" id="admin-login-btn" style="margin-top:4px">Sign In to Admin Panel</button>
+        </form>
+      </section>
+
+      <!-- Authenticated Admin Workspace -->
+      <div id="admin-workspace" hidden>
+        <div class="admin-head">
+          <div>
+            <h1 class="page-title" style="font-size:clamp(28px,5vw,42px)">Admin Panel</h1>
+            <p class="page-lead" style="margin-bottom:0">Track website traffic, customer orders, popular watches, and live inventory.</p>
+          </div>
+          <div class="admin-head__actions">
+            <button type="button" class="text-link" id="admin-refresh-btn">Refresh data</button>
+            <button type="button" class="text-link" id="toggle-setup-btn" hidden>GitHub settings</button>
+          </div>
+        </div>
+
+        <div class="admin-tabs" role="tablist" aria-label="Admin sections">
+          <button type="button" class="filter-pill is-active" id="admin-tab-overview" role="tab" aria-selected="true" data-admin-tab="overview">Overview &amp; Analytics</button>
+          <button type="button" class="filter-pill" id="admin-tab-orders" role="tab" aria-selected="false" data-admin-tab="orders">Orders <span id="admin-orders-tab-count"></span></button>
+          <button type="button" class="filter-pill" id="admin-tab-inventory" role="tab" aria-selected="false" data-admin-tab="inventory">Inventory CRM</button>
+        </div>
+
+        <div class="banner banner--error" id="admin-error" role="alert" hidden>
+          <span id="admin-error-text"></span>
+        </div>
+        <div class="banner" id="admin-status" role="status" hidden></div>
+
+        <!-- Tab 1: Overview & Website Analytics -->
+        <section id="admin-view-overview" class="admin-tab-view">
+          <div class="admin-stats admin-stats--kpi" id="overview-kpis"></div>
+
+          <div class="admin-analytics-grid">
+            <section class="surface-card admin-card">
+              <div class="admin-card__head">
+                <h2 class="admin-card__title">Last 7 Days Traffic</h2>
+                <span class="admin-card__sub" id="traffic-total-label"></span>
+              </div>
+              <div id="admin-daily-chart" class="admin-chart"></div>
+            </section>
+
+            <section class="surface-card admin-card">
+              <div class="admin-card__head">
+                <h2 class="admin-card__title">Most Popular Watches</h2>
+                <span class="admin-card__sub">Views &amp; Bag Adds</span>
+              </div>
+              <div id="admin-top-watches" class="admin-mini-list"></div>
+            </section>
+
+            <section class="surface-card admin-card">
+              <div class="admin-card__head">
+                <h2 class="admin-card__title">Pages &amp; Filter Usage</h2>
+                <span class="admin-card__sub">Site navigation</span>
+              </div>
+              <div id="admin-pages-filters" class="admin-mini-list"></div>
+            </section>
+
+            <section class="surface-card admin-card">
+              <div class="admin-card__head">
+                <h2 class="admin-card__title">Searches, Bag &amp; Wishlist</h2>
+                <span class="admin-card__sub">Live buyer intent</span>
+              </div>
+              <div id="admin-intent-panel" class="admin-mini-list"></div>
+            </section>
+          </div>
+
+          <div class="admin-footer-tools">
+            <button type="button" class="btn-pill btn-pill--sm btn-pill--ghost" id="export-analytics-btn">Export Report (JSON)</button>
+            <button type="button" class="btn-pill btn-pill--sm btn-pill--ghost" id="reset-analytics-btn" style="color:var(--danger)">Reset Analytics</button>
+            <span class="admin-card__sub" id="analytics-note">Tracks visitor &amp; order activity stored in this browser.</span>
+          </div>
+        </section>
+
+        <!-- Tab 2: Orders Tracking -->
+        <section id="admin-view-orders" class="admin-tab-view" hidden>
+          <div class="admin-stats" id="orders-stats"></div>
+
+          <div class="filter-bar" style="margin-top:20px;margin-bottom:20px">
+            <div class="filter-pills" id="orders-filters">
+              <button type="button" class="filter-pill is-active" data-order-filter="all">All</button>
+              <button type="button" class="filter-pill" data-order-filter="Pending">Pending</button>
+              <button type="button" class="filter-pill" data-order-filter="Video Verified">Video Verified</button>
+              <button type="button" class="filter-pill" data-order-filter="Dispatched">Dispatched</button>
+              <button type="button" class="filter-pill" data-order-filter="Delivered">Delivered</button>
+              <button type="button" class="filter-pill" data-order-filter="Cancelled">Cancelled</button>
+            </div>
+            <div class="filter-controls">
+              <input class="field__input" id="orders-search" type="search" placeholder="Search order ID, name, phone, UTR..." style="max-width:260px;padding:9px 14px;font-size:14px">
+              <button type="button" class="btn-pill btn-pill--sm btn-pill--ghost" id="export-orders-btn">Export CSV</button>
+            </div>
+          </div>
+
+          <div class="admin-list" id="orders-list"></div>
+        </section>
+
+        <!-- Tab 3: Inventory CRM -->
+        <section id="admin-view-inventory" class="admin-tab-view" hidden>
+          <section id="admin-setup" class="surface-card" style="max-width:600px;margin-top:8px" hidden>
+            <h2 style="margin:0 0 8px;font-size:20px">Connect your GitHub repository</h2>
+            <p style="margin:0 0 18px;font-size:14px;color:var(--text-secondary)">
+              Your token stays only on this device (<code>localStorage</code>) and never leaves your browser except to commit directly to GitHub.
+            </p>
+            <form id="setup-form" class="form-grid" novalidate>
+              <div class="field">
+                <label class="field__label" for="gh-repo">Repository (owner/repo)</label>
+                <input class="field__input" id="gh-repo" type="text" placeholder="username/watch-hub" autocomplete="off" required>
+              </div>
+              <div class="form-grid form-grid--2">
+                <div class="field">
+                  <label class="field__label" for="gh-branch">Branch</label>
+                  <input class="field__input" id="gh-branch" type="text" value="main" autocomplete="off" required>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="gh-token">Fine-grained GitHub Token</label>
+                  <input class="field__input" id="gh-token" type="password" placeholder="github_pat_..." autocomplete="off" required>
+                </div>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:4px">
+                <button type="submit" class="btn-pill" id="connect-btn">Connect &amp; Load</button>
+                <button type="button" class="btn-pill btn-pill--ghost" id="preview-btn">Use Local Catalog</button>
+                <button type="button" class="btn-pill btn-pill--ghost" id="disconnect-btn" hidden>Disconnect</button>
+              </div>
+            </form>
+          </section>
+
+          <section id="admin-panel" style="margin-top:8px">
+            <div class="admin-stats" id="admin-stats"></div>
+
+            <div class="filter-bar" style="margin-top:20px;margin-bottom:20px">
+              <div class="filter-pills" id="admin-filters">
+                <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+                <button type="button" class="filter-pill" data-filter="in">In Stock</button>
+                <button type="button" class="filter-pill" data-filter="out">Out of Stock</button>
+              </div>
+              <input class="field__input" id="admin-search" type="search" placeholder="Search watches..." style="max-width:260px;padding:9px 14px;font-size:14px">
+            </div>
+
+            <div class="admin-list" id="admin-list"></div>
+          </section>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div class="sheet-backdrop" id="add-backdrop" hidden>
+    <div class="sheet" id="add-sheet" role="dialog" aria-modal="true" aria-labelledby="add-title" style="max-width:540px;padding:26px">
+      <button type="button" class="sheet__close" id="add-close" aria-label="Close">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <h2 id="add-title" style="margin:0 0 18px;font-size:24px">Add New Watch</h2>
+      <form id="add-form" class="form-grid" novalidate>
+        <div class="field">
+          <label class="field__label" for="new-photo">Watch photo (camera or gallery)</label>
+          <input class="field__input" id="new-photo" type="file" accept="image/*" required>
+        </div>
+        <div class="field">
+          <label class="field__label" for="new-name">Watch name</label>
+          <input class="field__input" id="new-name" type="text" placeholder="e.g. Silver Dial Steel Classic" required>
+        </div>
+        <div class="form-grid form-grid--2">
+          <div class="field">
+            <label class="field__label" for="new-price">Price (INR)</label>
+            <input class="field__input" id="new-price" type="number" inputmode="numeric" min="1" placeholder="4999" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="new-gender">Category</label>
+            <select class="field__input" id="new-gender">
+              <option value="him">For Him</option>
+              <option value="her">For Her</option>
+              <option value="both">Both (Unisex / Couple)</option>
+            </select>
+          </div>
+        </div>
+        <label style="display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer">
+          <input id="new-featured" type="checkbox"> Feature in top carousel
+        </label>
+        <div class="field">
+          <label class="field__label" for="new-note">Note (optional)</label>
+          <input class="field__input" id="new-note" type="text" placeholder="Case size, dial, strap details...">
+        </div>
+        <button type="submit" class="btn-pill" id="add-submit-btn" style="margin-top:6px">Upload &amp; Publish Watch</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="sheet-backdrop" id="edit-backdrop" hidden>
+    <div class="sheet" id="edit-sheet" role="dialog" aria-modal="true" aria-labelledby="edit-title" style="max-width:520px;padding:26px">
+      <button type="button" class="sheet__close" id="edit-close" aria-label="Close">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <h2 id="edit-title" style="margin:0 0 18px;font-size:24px">Edit Watch</h2>
+      <form id="edit-form" class="form-grid" novalidate>
+        <div class="field">
+          <label class="field__label" for="edit-name">Watch name</label>
+          <input class="field__input" id="edit-name" type="text" required>
+        </div>
+        <div class="form-grid form-grid--2">
+          <div class="field">
+            <label class="field__label" for="edit-price">Price (INR)</label>
+            <input class="field__input" id="edit-price" type="number" inputmode="numeric" min="1" required>
+          </div>
+          <div class="field">
+            <label class="field__label" for="edit-stock">Stock status</label>
+            <select class="field__input" id="edit-stock">
+              <option value="in">In Stock</option>
+              <option value="out">Out of Stock</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label class="field__label" for="edit-gender">Category</label>
+          <select class="field__input" id="edit-gender">
+            <option value="him">For Him</option>
+            <option value="her">For Her</option>
+            <option value="both">Both (Unisex / Couple)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label class="field__label" for="edit-note">Note</label>
+          <input class="field__input" id="edit-note" type="text">
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:16px">
+          <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer">
+            <input id="edit-demo" type="checkbox"> Demo price
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer">
+            <input id="edit-featured" type="checkbox"> Feature in carousel
+          </label>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:8px">
+          <button type="submit" class="btn-pill" id="edit-save-btn">Save changes</button>
+          <button type="button" class="btn-pill btn-pill--ghost" id="edit-delete-btn" style="color:var(--danger)">Delete watch</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

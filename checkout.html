@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Checkout — Watch Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="site-config.js"></script>
+  <script defer src="watches.js"></script>
+  <script defer src="vendor/qrcode.js"></script>
+  <script defer src="script.js"></script>
+  <script defer src="checkout.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" role="banner">
+    <div class="nav__bar">
+      <a href="index.html#top" class="nav__brand" id="nav-brand" aria-label="Watch Hub home"><picture class="nav__logo-pic"><source type="image/webp" srcset="images/logo.webp"><img src="images/logo.png" alt="Watch Hub" class="nav__logo" width="240" height="160"></picture></a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a href="index.html#collection" class="nav__link">Collection</a>
+        <a href="index.html#about" class="nav__link">About</a>
+        <a href="contact.html" class="nav__link">Contact</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button type="button" class="nav__icon-btn" id="open-wishlist" aria-label="Open wishlist">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M12 20.3c-.3 0-.6-.1-.8-.3C6.2 15.6 3.5 12.6 3.5 8.9 3.5 6.1 5.6 4 8.3 4c1.5 0 2.9.7 3.7 1.9C12.8 4.7 14.2 4 15.7 4c2.7 0 4.8 2.1 4.8 4.9 0 3.7-2.7 6.7-7.7 11.1-.2.2-.5.3-.8.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+          <span class="nav__badge" id="wishlist-badge" hidden>0</span>
+        </button>
+
+        <button type="button" class="nav__icon-btn" id="open-bag" aria-label="Open bag">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M6.5 8.5h11l1 11a1.5 1.5 0 0 1-1.5 1.5H7a1.5 1.5 0 0 1-1.5-1.5l1-11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9 8.5V7a3 3 0 0 1 6 0v1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span class="nav__badge" id="bag-badge" hidden>0</span>
+        </button>
+
+        <button type="button" class="nav__menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <span class="nav__menu-icon" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav class="mobile-menu__nav" aria-label="Mobile">
+        <a href="index.html#collection" class="mobile-menu__link">Collection</a>
+        <a href="index.html#about" class="mobile-menu__link">About</a>
+        <a href="contact.html" class="mobile-menu__link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-main">
+    <div class="container">
+      <h1 class="page-title">Checkout</h1>
+      <p class="page-lead">Enter your shipping address in India and choose how you'd like to pay.</p>
+
+      <div id="checkout-empty" class="surface-card" hidden>
+        <p class="drawer__empty">Your bag is empty.</p>
+        <div style="text-align:center">
+          <a href="index.html#collection" class="btn-pill">Browse watches</a>
+        </div>
+      </div>
+
+      <div class="checkout-grid" id="checkout-grid">
+        <div>
+          <form id="checkout-form" class="surface-card" novalidate>
+            <h2 style="margin:0 0 20px;font-size:22px">Shipping details</h2>
+            <div class="form-grid">
+              <div class="field">
+                <label class="field__label" for="fullName">Full name</label>
+                <input class="field__input" id="fullName" name="fullName" type="text" autocomplete="name" required>
+                <p class="field__error" id="err-fullName" hidden></p>
+              </div>
+
+              <div class="form-grid form-grid--2">
+                <div class="field">
+                  <label class="field__label" for="email">Email</label>
+                  <input class="field__input" id="email" name="email" type="email" autocomplete="email" required>
+                  <p class="field__error" id="err-email" hidden></p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="mobile">Mobile number</label>
+                  <div class="field__phone">
+                    <span class="field__prefix">+91</span>
+                    <input class="field__input" id="mobile" name="mobile" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" autocomplete="tel-national" required>
+                  </div>
+                  <p class="field__error" id="err-mobile" hidden></p>
+                </div>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="address1">Address line 1</label>
+                <input class="field__input" id="address1" name="address1" type="text" autocomplete="address-line1" required>
+                <p class="field__error" id="err-address1" hidden></p>
+              </div>
+
+              <div class="field">
+                <label class="field__label" for="address2">Address line 2 (optional)</label>
+                <input class="field__input" id="address2" name="address2" type="text" autocomplete="address-line2">
+              </div>
+
+              <div class="form-grid form-grid--2">
+                <div class="field">
+                  <label class="field__label" for="city">City</label>
+                  <input class="field__input" id="city" name="city" type="text" autocomplete="address-level2" required>
+                  <p class="field__error" id="err-city" hidden></p>
+                </div>
+                <div class="field">
+                  <label class="field__label" for="state">State / Union Territory</label>
+                  <select class="field__input" id="state" name="state" autocomplete="address-level1" required>
+                    <option value="">Select state or UT</option>
+                  </select>
+                  <p class="field__error" id="err-state" hidden></p>
+                </div>
+              </div>
+
+              <div class="field" style="max-width:220px">
+                <label class="field__label" for="pin">PIN code</label>
+                <input class="field__input" id="pin" name="pin" type="text" inputmode="numeric" maxlength="6" placeholder="400001" autocomplete="postal-code" required>
+                <p class="field__error" id="err-pin" hidden></p>
+              </div>
+            </div>
+
+            <fieldset class="pay-methods" aria-label="Payment method">
+              <legend class="field__label" style="margin-bottom:10px;font-size:16px;font-weight:600">Payment method</legend>
+              <div class="form-grid form-grid--2">
+                <label class="pay-card is-selected" id="opt-upi">
+                  <input type="radio" name="paymentMethod" value="upi" checked>
+                  <span class="pay-card__title">Pay online (UPI / QR)</span>
+                  <span class="pay-card__sub">GPay, PhonePe, Paytm or any UPI app</span>
+                </label>
+
+                <label class="pay-card" id="opt-cod">
+                  <input type="radio" name="paymentMethod" value="cod">
+                  <span class="pay-card__title">Cash on Delivery</span>
+                  <span class="pay-card__sub" id="cod-sub">Pay when your watch arrives</span>
+                </label>
+              </div>
+            </fieldset>
+          </form>
+
+          <section id="upi-step" class="surface-card upi-step" aria-labelledby="upi-pay-heading" hidden>
+            <button type="button" class="text-link" id="back-to-details" style="margin-left:-10px;margin-bottom:10px">&larr; Edit shipping details</button>
+            <h2 id="upi-pay-heading" class="upi-step__amount">Pay exactly <span id="upi-exact-amount">₹0</span></h2>
+            <p class="upi-step__order" id="upi-order-label"></p>
+
+            <div class="upi-qr-wrap" id="upi-qr-wrap">
+              <img id="upi-qr-img" src="images/upi-qr.jpg" alt="Scan to pay via UPI (vaibhavjain7890@okaxis)" width="821" height="917" hidden>
+              <canvas id="upi-qr-canvas" width="240" height="240" aria-label="UPI payment QR code" hidden></canvas>
+              <div class="upi-qr-overlay" id="upi-demo-overlay" hidden>DEMO PRICES, DO NOT PAY</div>
+            </div>
+
+            <div class="banner" id="upi-missing-notice" hidden>UPI ID not set</div>
+
+            <div class="upi-id-row" id="upi-id-row">
+              <span class="upi-id-text" id="upi-id-text"></span>
+              <button type="button" class="btn-pill btn-pill--sm btn-pill--ghost" id="copy-upi-btn">Copy</button>
+              <a href="#" class="btn-pill btn-pill--sm upi-app-btn" id="open-upi-app">Open UPI app</a>
+            </div>
+
+            <ol class="upi-steps-list">
+              <li>Scan or tap and pay exactly <strong id="upi-step-amount">₹0</strong>.</li>
+              <li>Note the UPI transaction ID (UTR) from your payment app.</li>
+              <li>Enter it below.</li>
+            </ol>
+
+            <form id="utr-form" novalidate>
+              <div class="field" style="max-width:320px">
+                <label class="field__label" for="utr-input">UPI transaction ID (UTR)</label>
+                <input class="field__input" id="utr-input" name="utr" type="text" inputmode="numeric" maxlength="12" placeholder="12-digit UTR number" required>
+                <p class="field__error" id="err-utr" hidden></p>
+              </div>
+              <button type="submit" class="btn-pill" id="utr-submit-btn" style="margin-top:16px">I've paid, continue</button>
+              <p class="upi-note">Keep your payment screenshot, you will attach it in WhatsApp.</p>
+            </form>
+          </section>
+        </div>
+
+        <aside class="surface-card" aria-label="Order summary">
+          <h2 style="margin:0 0 18px;font-size:22px">Order summary</h2>
+          <div id="summary-items" style="display:flex;flex-direction:column;gap:14px"></div>
+          <div class="summary-lines">
+            <div class="summary-line"><span>Subtotal</span><span id="summary-subtotal">₹0</span></div>
+            <div class="summary-line"><span>Shipping</span><span id="summary-shipping">Free</span></div>
+            <div class="summary-line" id="summary-cod-row" hidden><span>COD fee</span><span id="summary-cod-fee">₹0</span></div>
+            <div class="summary-line summary-line--total"><span>Total</span><span id="summary-total">₹0</span></div>
+          </div>
+          <button type="submit" form="checkout-form" class="btn-pill" id="checkout-btn" style="width:100%;margin-top:20px">Continue to payment</button>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand" id="footer-brand">Watch Collection</div>
+      <div class="footer__links" id="footer-links" hidden></div>
+      <nav class="footer__policies" aria-label="Policies">
+        <a href="terms.html" class="footer__policy-link">Terms</a>
+        <a href="privacy.html" class="footer__policy-link">Privacy</a>
+        <a href="refund.html" class="footer__policy-link">Refund &amp; Cancellation</a>
+        <a href="shipping.html" class="footer__policy-link">Shipping</a>
+        <a href="contact.html" class="footer__policy-link">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

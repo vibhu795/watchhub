@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Terms &amp; Conditions — Watch Collection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="site-config.js"></script>
+  <script defer src="watches.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" role="banner">
+    <div class="nav__bar">
+      <a href="index.html#top" class="nav__brand" id="nav-brand" aria-label="Watch Hub home"><picture class="nav__logo-pic"><source type="image/webp" srcset="images/logo.webp"><img src="images/logo.png" alt="Watch Hub" class="nav__logo" width="240" height="160"></picture></a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="index.html#collection" class="nav__link">Collection</a>
+        <a href="index.html#about" class="nav__link">About</a>
+        <a href="contact.html" class="nav__link">Contact</a>
+      </nav>
+      <div class="nav__actions">
+        <button type="button" class="nav__icon-btn" id="open-wishlist" aria-label="Open wishlist">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 20.3c-.3 0-.6-.1-.8-.3C6.2 15.6 3.5 12.6 3.5 8.9 3.5 6.1 5.6 4 8.3 4c1.5 0 2.9.7 3.7 1.9C12.8 4.7 14.2 4 15.7 4c2.7 0 4.8 2.1 4.8 4.9 0 3.7-2.7 6.7-7.7 11.1-.2.2-.5.3-.8.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+          <span class="nav__badge" id="wishlist-badge" hidden>0</span>
+        </button>
+        <button type="button" class="nav__icon-btn" id="open-bag" aria-label="Open bag">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6.5 8.5h11l1 11a1.5 1.5 0 0 1-1.5 1.5H7a1.5 1.5 0 0 1-1.5-1.5l1-11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M9 8.5V7a3 3 0 0 1 6 0v1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="nav__badge" id="bag-badge" hidden>0</span>
+        </button>
+        <button type="button" class="nav__menu-btn" id="menu-toggle" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+          <span class="nav__menu-icon" aria-hidden="true"><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav class="mobile-menu__nav" aria-label="Mobile">
+        <a href="index.html#collection" class="mobile-menu__link">Collection</a>
+        <a href="index.html#about" class="mobile-menu__link">About</a>
+        <a href="contact.html" class="mobile-menu__link">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="page-main">
+    <div class="container">
+      <article class="policy-card">
+        <h1 class="page-title">Terms &amp; Conditions</h1>
+        <p class="page-lead">Clear, simple terms for every Watch Hub order.</p>
+
+        <h2>1. Store Details</h2>
+        <p>Watch Hub (operated by Vaibhav Jain). Order confirmations and support are handled via WhatsApp at <a href="https://wa.me/918146065407" class="text-link" data-whatsapp-display>+91 81460 65407</a>.</p>
+
+        <h2>2. Products &amp; Pricing</h2>
+        <p>All watches are photographed in detail and priced in Indian Rupees (INR). Orders are accepted subject to availability.</p>
+
+        <h2>3. Orders, Video Assurance &amp; Delivery</h2>
+        <p>Orders are confirmed on WhatsApp after UPI payment verification or Cash on Delivery confirmation. Every customer is fully assured on a live video call (including viewing the proper packaging) prior to dispatch. We maintain a strict no-return policy after dispatch, and deliver pan-India within 5 to 7 working days.</p>
+
+        <h2>4. Governing Law</h2>
+        <p>These terms are governed by the applicable laws of India.</p>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand" id="footer-brand">Watch Collection</div>
+      <div class="footer__links" id="footer-links" hidden></div>
+      <nav class="footer__policies" aria-label="Policies">
+        <a href="terms.html" class="footer__policy-link">Terms</a>
+        <a href="privacy.html" class="footer__policy-link">Privacy</a>
+        <a href="refund.html" class="footer__policy-link">Refund &amp; Cancellation</a>
+        <a href="shipping.html" class="footer__policy-link">Shipping</a>
+        <a href="contact.html" class="footer__policy-link">Contact</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

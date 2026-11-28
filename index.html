@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Watch Collection</title>
+  <meta name="description" content="A curated showcase of timepieces.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="site-config.js"></script>
+  <script defer src="watches.js"></script>
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="nav" role="banner">
+    <div class="nav__bar">
+      <a href="#top" class="nav__brand" id="nav-brand" aria-label="Watch Hub home"><picture class="nav__logo-pic"><source type="image/webp" srcset="images/logo.webp"><img src="images/logo.png" alt="Watch Hub" class="nav__logo" width="240" height="160"></picture></a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#collection" class="nav__link">Collection</a>
+        <a href="#about" class="nav__link">About</a>
+        <a href="contact.html" class="nav__link">Contact</a>
+        <a href="admin.html" class="nav__link">Admin</a>
+      </nav>
+
+      <div class="nav__actions">
+        <button type="button" class="nav__icon-btn" id="open-search" aria-label="Search watches" aria-expanded="false" aria-controls="nav-search-panel">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+
+        <button type="button" class="nav__icon-btn" id="open-wishlist" aria-label="Open wishlist">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M12 20.3c-.3 0-.6-.1-.8-.3C6.2 15.6 3.5 12.6 3.5 8.9 3.5 6.1 5.6 4 8.3 4c1.5 0 2.9.7 3.7 1.9C12.8 4.7 14.2 4 15.7 4c2.7 0 4.8 2.1 4.8 4.9 0 3.7-2.7 6.7-7.7 11.1-.2.2-.5.3-.8.3Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          </svg>
+          <span class="nav__badge" id="wishlist-badge" hidden>0</span>
+        </button>
+
+        <button type="button" class="nav__icon-btn" id="open-bag" aria-label="Open bag">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M6.5 8.5h11l1 11a1.5 1.5 0 0 1-1.5 1.5H7a1.5 1.5 0 0 1-1.5-1.5l1-11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <path d="M9 8.5V7a3 3 0 0 1 6 0v1.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span class="nav__badge" id="bag-badge" hidden>0</span>
+        </button>
+
+        <button
+          type="button"
+          class="nav__menu-btn"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open menu"
+        >
+          <span class="nav__menu-icon" aria-hidden="true">
+            <span></span><span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <nav class="mobile-menu__nav" aria-label="Mobile">
+        <a href="#collection" class="mobile-menu__link">Collection</a>
+        <a href="#about" class="mobile-menu__link">About</a>
+        <a href="contact.html" class="mobile-menu__link">Contact</a>
+        <a href="admin.html" class="mobile-menu__link">Admin Panel</a>
+      </nav>
+    </div>
+
+    <div class="nav-search" id="nav-search-panel" hidden>
+      <div class="nav-search__field">
+        <svg class="nav-search__icon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+          <path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        <input type="search" id="nav-search-input" class="nav-search__input" placeholder="Search watches alphabetically (e.g. Rolex, Casio, Fossil)..." aria-label="Search watches" autocomplete="off">
+        <button type="button" id="nav-search-clear" class="nav-search__clear" aria-label="Clear search" hidden>Clear</button>
+      </div>
+      <div class="nav-search__results" id="nav-search-results" role="region" aria-label="Search results"></div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="container hero__inner">
+        <p class="hero__eyebrow" id="hero-eyebrow">CASH ON DELIVERY &middot; ALL OVER INDIA</p>
+        <h1 class="hero__title">
+          <span class="hero__line">Small details</span>
+          <span class="hero__line hero__line--muted">Big presence</span>
+        </h1>
+        <p class="hero__subtitle">The watch people notice before you say a word.</p>
+      </div>
+
+      <div class="carousel" aria-label="Featured timepieces">
+        <div
+          class="carousel__track"
+          id="carousel-track"
+          tabindex="0"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Featured watches"
+        ></div>
+
+        <button type="button" class="carousel__arrow carousel__arrow--prev" id="carousel-prev" aria-label="Previous watch">
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
+            <path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <button type="button" class="carousel__arrow carousel__arrow--next" id="carousel-next" aria-label="Next watch">
+          <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
+            <path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="carousel__dots" id="carousel-dots" aria-label="Featured watch slides"></div>
+      </div>
+    </section>
+
+    <section id="collection" class="collection">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title">The Collection</h2>
+          <p class="section-subtitle" id="collection-count"></p>
+        </header>
+
+        <div class="filter-bar" id="collection-filters" aria-label="Filter watches">
+          <div class="filter-pills" id="filter-pills" role="group" aria-label="Collection filters">
+            <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+            <button type="button" class="filter-pill" data-filter="for-him">For Him</button>
+            <button type="button" class="filter-pill" data-filter="for-her">For Her</button>
+            <button type="button" class="filter-pill" data-filter="in-stock">In Stock</button>
+          </div>
+          <div class="filter-controls">
+            <div class="filter-search">
+              <svg class="filter-search__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+                <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                <path d="M16 16l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <input type="search" id="collection-search" class="filter-search__input" placeholder="Search watches..." aria-label="Search collection" autocomplete="off">
+            </div>
+            <select id="collection-sort" class="filter-sort" aria-label="Sort watches">
+              <option value="default">Sort: Featured</option>
+              <option value="name-asc">Name: A to Z</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="watch-grid" id="watch-grid"></div>
+
+        <noscript>
+          <p class="noscript-note">Enable JavaScript to browse the watch collection and bag.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <section id="why-choose-us" class="info-band">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title">Why Choose Us</h2>
+          <p class="section-subtitle">Transparent ordering from live inspection to your doorstep.</p>
+        </header>
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3 class="feature-card__title">Live Video Call Assurance</h3>
+            <p class="feature-card__text">See the exact timepiece live on a video call before dispatch so you buy with complete confidence.</p>
+          </article>
+          <article class="feature-card">
+            <h3 class="feature-card__title">Verified Protective Packaging</h3>
+            <p class="feature-card__text">Every watch ships in proper protective packaging, shown to you on the video call before handing over.</p>
+          </article>
+          <article class="feature-card">
+            <h3 class="feature-card__title">Cash on Delivery &amp; Direct UPI</h3>
+            <p class="feature-card__text">Pay on delivery across India or settle directly via UPI QR with instant WhatsApp order confirmation.</p>
+          </article>
+          <article class="feature-card">
+            <h3 class="feature-card__title">Pan-India Delivery in 5–7 Days</h3>
+            <p class="feature-card__text">Tracked delivery to serviceable PIN codes across India within 5 to 7 working days.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="info-band info-band--alt">
+      <div class="container">
+        <header class="section-header">
+          <div class="reviews-switcher" role="tablist" aria-label="Reviews and Photo Gallery">
+            <button type="button" class="reviews-tab is-active" id="tab-reviews" role="tab" aria-selected="true" aria-controls="reviews-panel">Reviews</button>
+            <button type="button" class="reviews-tab" id="tab-gallery" role="tab" aria-selected="false" aria-controls="photo-gallery">Photo Gallery</button>
+          </div>
+          <p class="section-subtitle" id="reviews-subtitle">Real feedback from Watch Hub buyers and verified dispatches.</p>
+        </header>
+        <div id="reviews-panel" role="tabpanel" aria-labelledby="tab-reviews">
+          <div id="reviews-list" class="reviews-grid" hidden></div>
+          <div id="reviews-community" class="reviews-empty-card">
+            <h3 class="feature-card__title">Verified on Video Call Before Every Dispatch</h3>
+            <p class="feature-card__text">Every timepiece is checked live with the buyer before shipping. Follow our channels or message us on WhatsApp to see customer updates or share your own wrist shot.</p>
+            <div class="reviews-empty-actions">
+              <a href="https://wa.me/918146065407" class="btn-pill btn-pill--sm" data-enquire target="_blank" rel="noopener noreferrer">Share on WhatsApp</a>
+              <a href="https://www.facebook.com/profile.php?id=61596601874138" class="btn-pill btn-pill--sm btn-pill--ghost" target="_blank" rel="noopener noreferrer">Facebook</a>
+              <a href="https://www.youtube.com/@animewithai-u1o/shorts" class="btn-pill btn-pill--sm btn-pill--ghost" target="_blank" rel="noopener noreferrer">YouTube</a>
+            </div>
+          </div>
+        </div>
+        <div id="photo-gallery" class="photo-gallery-panel" role="tabpanel" aria-labelledby="tab-gallery" hidden>
+          <div id="photo-gallery-grid" class="photo-gallery-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faqs" class="info-band">
+      <div class="container">
+        <header class="section-header">
+          <h2 class="section-title">FAQs</h2>
+          <p class="section-subtitle">Quick answers before you place your order.</p>
+        </header>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary class="faq-item__q">How does the pre-dispatch video call work?</summary>
+            <p class="faq-item__a">Once you submit your order, we connect with you on WhatsApp for a live video call to show your exact watch and its protective packaging before dispatch.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__q">Do you have a return policy?</summary>
+            <p class="faq-item__a">We follow a strict no-return policy after dispatch, which is why we thoroughly verify and assure every watch with you on a live video call beforehand.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__q">How many days does delivery take across India?</summary>
+            <p class="faq-item__a">Pan-India delivery takes 5 to 7 working days after your order is dispatched.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__q">Can I pay via Cash on Delivery or UPI?</summary>
+            <p class="faq-item__a">Yes. At checkout you can choose either Cash on Delivery or Pay online via UPI QR and enter your 12-digit UTR.</p>
+          </details>
+          <details class="faq-item">
+            <summary class="faq-item__q">Is proper packaging included?</summary>
+            <p class="faq-item__a">Yes, proper protective packaging is included with every timepiece and shown to you during the video call before shipping.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container">
+        <div class="about__band">
+          <h2 class="about__title">About</h2>
+          <p class="about__text">Watch Hub offers curated timepieces with transparent pre-dispatch verification. Every watch and its protective packaging are shown to you live on a video call before shipping anywhere across India.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="footer">
+    <div class="container footer__inner">
+      <div class="footer__brand" id="footer-brand">Watch Collection</div>
+      <div class="footer__links" id="footer-links" hidden></div>
+      <nav class="footer__policies" aria-label="Policies">
+        <a href="terms.html" class="footer__policy-link">Terms</a>
+        <a href="privacy.html" class="footer__policy-link">Privacy</a>
+        <a href="refund.html" class="footer__policy-link">Refund &amp; Cancellation</a>
+        <a href="shipping.html" class="footer__policy-link">Shipping</a>
+        <a href="contact.html" class="footer__policy-link">Contact</a>
+        <a href="admin.html" class="footer__policy-link">Admin</a>
+      </nav>
+      <p class="footer__meta">All prices in INR.</p>
+    </div>
+  </footer>
+
+  <div class="sheet-backdrop" id="sheet-backdrop" hidden>
+    <div
+      class="sheet"
+      id="watch-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sheet-title"
+      tabindex="-1"
+    >
+      <button type="button" class="sheet__close" id="sheet-close" aria-label="Close watch details">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
+          <path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </button>
+
+      <div class="sheet__layout">
+        <div class="sheet__gallery">
+          <div class="gallery__viewport" id="gallery-track" aria-label="Watch photos"></div>
+
+          <button type="button" class="gallery__arrow gallery__arrow--prev" id="gallery-prev" aria-label="Previous photo" hidden>
+            <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
+              <path d="M10 3.5 5.5 8l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button type="button" class="gallery__arrow gallery__arrow--next" id="gallery-next" aria-label="Next photo" hidden>
+            <svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true">
+              <path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <div class="gallery__dots" id="gallery-dots" hidden></div>
+        </div>
+
+        <div class="sheet__info">
+          <h2 class="sheet__title" id="sheet-title"></h2>
+          <p class="sheet__price" id="sheet-price"></p>
+          <p class="sheet__note" id="sheet-note" hidden></p>
+          <div class="sheet__actions">
+            <button type="button" class="btn-pill" id="sheet-add">Add to bag</button>
+            <button type="button" class="btn-pill btn-pill--ghost" id="sheet-heart" aria-pressed="false">Save to wishlist</button>
+            <a href="contact.html" class="btn-pill btn-pill--ghost" id="sheet-enquire" data-enquire hidden>Enquire</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="sheet__policies" aria-label="Store policies">
+        <h3 class="sheet__policies-heading">Order &amp; Delivery Policies</h3>
+        <div class="sheet__policies-grid">
+          <div class="sheet__policy-item">
+            <h4 class="sheet__policy-title">No Return Policy</h4>
+            <p class="sheet__policy-text">All sales are final. Before shipping, we fully assure you on a live video call so you can inspect the timepiece completely.</p>
+          </div>
+          <div class="sheet__policy-item">
+            <h4 class="sheet__policy-title">Verified Packaging</h4>
+            <p class="sheet__policy-text">Proper protective packaging is included with every order and shown live on the video call before dispatch.</p>
+          </div>
+          <div class="sheet__policy-item">
+            <h4 class="sheet__policy-title">Pan-India Delivery</h4>
+            <p class="sheet__policy-text">Delivered across India within 5 to 7 working days after dispatch confirmation.</p>
+          </div>
+        </div>
+        <div class="sheet__policies-links">
+          <a href="refund.html" class="text-link">No Return Policy</a>
+          <a href="shipping.html" class="text-link">Shipping Policy</a>
+        </div>
+      </section>
+    </div>
+  </div>
+</body>
+</html>
