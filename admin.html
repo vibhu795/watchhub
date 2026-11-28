@@ -184,6 +184,7 @@
             <div class="filter-bar" style="margin-top:20px;margin-bottom:20px">
               <div class="filter-pills" id="admin-filters">
                 <button type="button" class="filter-pill is-active" data-filter="all">All</button>
+                <button type="button" class="filter-pill" data-filter="hot">🔥 Hot</button>
                 <button type="button" class="filter-pill" data-filter="in">In Stock</button>
                 <button type="button" class="filter-pill" data-filter="out">Out of Stock</button>
               </div>
@@ -226,9 +227,14 @@
             </select>
           </div>
         </div>
-        <label style="display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer">
-          <input id="new-featured" type="checkbox"> Feature in top carousel
-        </label>
+        <div style="display:flex;flex-wrap:wrap;gap:16px">
+          <label style="display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer">
+            <input id="new-featured" type="checkbox"> Feature in top carousel
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:15px;cursor:pointer">
+            <input id="new-hot" type="checkbox"> 🔥 Hot / Trending
+          </label>
+        </div>
         <div class="field">
           <label class="field__label" for="new-note">Note (optional)</label>
           <input class="field__input" id="new-note" type="text" placeholder="Case size, dial, strap details...">
@@ -280,6 +286,9 @@
           </label>
           <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer">
             <input id="edit-featured" type="checkbox"> Feature in carousel
+          </label>
+          <label style="display:flex;align-items:center;gap:8px;font-size:14px;cursor:pointer">
+            <input id="edit-hot" type="checkbox"> 🔥 Hot / Trending
           </label>
         </div>
         <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:8px">

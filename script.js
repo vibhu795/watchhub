@@ -328,6 +328,8 @@
     box.append(mediaBtn, heartBtn);
     if (!inStock) {
       box.appendChild(el("span", "watch-box__status", "Out of stock"));
+    } else if (watch.hot) {
+      box.appendChild(el("span", "watch-box__hot", "🔥 Hot"));
     }
 
     const info = el("div", "watch-info");
@@ -711,10 +713,37 @@
   function matchesFilter(watch, filter) {
     const genders = (Array.isArray(watch.gender) ? watch.gender : [watch.gender])
       .map((g) => String(g || "").toLowerCase());
+    if (filter === "hot") return Boolean(watch.hot);
     if (filter === "for-him") return genders.includes("him");
     if (filter === "for-her") return genders.includes("her");
     if (filter === "in-stock") return isInStock(watch);
     return true;
+  }
+
+  function initTrending() {
+    const section = $("trending");
+    const rail = $("trending-rail");
+    if (!section || !rail) return;
+
+    function renderTrending() {
+      const hotList = watches.filter((w) => w.hot && isInStock(w));
+      rail.innerHTML = "";
+      section.hidden = hotList.length === 0;
+      if (!hotList.length) return;
+      hotList.forEach((watch) => {
+        rail.appendChild(createWatchCard(watch, "(max-width: 639px) 68vw, 280px", false));
+      });
+      syncHeartButtons();
+    }
+
+    $("view-all-hot-btn")?.addEventListener("click", () => {
+      const hotPill = document.querySelector('#filter-pills .filter-pill[data-filter="hot"]');
+      hotPill?.click();
+      $("collection")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+
+    window.addEventListener("store:catalog-changed", renderTrending);
+    renderTrending();
   }
 
   function initGrid() {
@@ -971,6 +1000,13 @@
     trackEvent("watch_view", { id: watch.id });
 
     $("sheet-title").textContent = watch.name;
+    let hotBadge = $("sheet-hot-badge");
+    if (!hotBadge && $("sheet-title")?.parentNode) {
+      hotBadge = el("span", "sheet__hot-badge", "🔥 Hot & Trending");
+      hotBadge.id = "sheet-hot-badge";
+      $("sheet-title").parentNode.insertBefore(hotBadge, $("sheet-title"));
+    }
+    if (hotBadge) hotBadge.hidden = !(watch.hot && isInStock(watch));
     $("sheet-price").textContent = formatPrice(watch.price);
     const note = watch.note?.trim() || "";
     $("sheet-note").textContent = note;
@@ -1299,6 +1335,7 @@
 
   initHeaderAndFooter();
   initHeroCarousel();
+  initTrending();
   initGrid();
   initReviews();
   initPhotoGallery();

@@ -561,7 +561,7 @@
     });
   }
 
-  async function publishNewWatch({ file, name, price, note, featured, gender }) {
+  async function publishNewWatch({ file, name, price, note, featured, hot, gender }) {
     if (isPreview) {
       let id = slugify(name);
       if (catalog.some((w) => w.id === id)) id = `${id}-${Date.now().toString(36).slice(-4)}`;
@@ -579,6 +579,7 @@
           source: file.name || `${id}.jpg`,
           inStock: true,
           ...(featured ? { featured: true } : {}),
+          ...(hot ? { hot: true } : {}),
           images: [{ fallback: imgPath, webp: [], width: jpg.width, height: jpg.height }],
           price,
           demoPrice: false,
@@ -648,6 +649,7 @@
         source: file.name || `${id}.jpg`,
         inStock: true,
         ...(featured ? { featured: true } : {}),
+        ...(hot ? { hot: true } : {}),
         images: [{ fallback: `images/${id}.jpg`, webp: variants, width: jpg.width, height: jpg.height }],
         price,
         demoPrice: false,
@@ -726,6 +728,7 @@
     const q = searchQuery.trim().toLowerCase();
     const filtered = catalog.filter((w) => {
       const inStock = w.inStock !== false;
+      if (filterMode === "hot" && !w.hot) return false;
       if (filterMode === "in" && !inStock) return false;
       if (filterMode === "out" && inStock) return false;
       if (q && !String(w.name || "").toLowerCase().includes(q)) return false;
@@ -755,6 +758,20 @@
       info.append(title, meta);
 
       const ctrls = el("div", "admin-row__actions");
+      const hotBtn = el("button", `hot-pill ${w.hot ? "is-hot" : ""}`, w.hot ? "🔥 Hot" : "Set Hot");
+      hotBtn.type = "button";
+      hotBtn.addEventListener("click", () => {
+        if (busy) return;
+        const nextList = catalog.map((item) => {
+          if (item.id !== w.id) return item;
+          const next = { ...item };
+          if (w.hot) delete next.hot;
+          else next.hot = true;
+          return next;
+        });
+        commitWatchesJs(nextList, `${w.name}: ${w.hot ? "remove hot" : "mark hot"}`);
+      });
+
       const stockBtn = el("button", `stock-pill ${inStock ? "is-in" : "is-out"}`, inStock ? "In Stock" : "Out of Stock");
       stockBtn.type = "button";
       stockBtn.addEventListener("click", () => {
@@ -767,7 +784,7 @@
       editBtn.type = "button";
       editBtn.addEventListener("click", () => openEditSheet(w));
 
-      ctrls.append(stockBtn, editBtn);
+      ctrls.append(hotBtn, stockBtn, editBtn);
       row.append(img, info, ctrls);
       listEl.appendChild(row);
     });
@@ -782,6 +799,7 @@
     $("edit-note").value = watch.note || "";
     $("edit-demo").checked = Boolean(watch.demoPrice);
     $("edit-featured").checked = Boolean(watch.featured);
+    $("edit-hot").checked = Boolean(watch.hot);
     $("edit-backdrop").hidden = false;
     document.body.classList.add("modal-open");
     $("edit-name").focus();
@@ -1032,12 +1050,13 @@
     const price = Number($("new-price").value);
     const note = $("new-note").value.trim();
     const featured = $("new-featured").checked;
+    const hot = $("new-hot").checked;
     const gender = $("new-gender").value;
     if (!file || !name || !Number.isFinite(price) || price <= 0) {
       showError("Select a watch photo, enter a name, and set a valid INR price.");
       return;
     }
-    publishNewWatch({ file, name, price: Math.round(price), note, featured, gender });
+    publishNewWatch({ file, name, price: Math.round(price), note, featured, hot, gender });
   });
 
   $("edit-form")?.addEventListener("submit", async (e) => {
@@ -1050,6 +1069,7 @@
     const note = $("edit-note").value.trim();
     const demoPrice = $("edit-demo").checked;
     const featured = $("edit-featured").checked;
+    const hot = $("edit-hot").checked;
     if (!name || !Number.isFinite(price) || price <= 0) {
       showError("Enter a valid watch name and INR price.");
       return;
@@ -1059,6 +1079,8 @@
       const updated = { ...item, name, gender, price: Math.round(price), inStock, note, demoPrice };
       if (featured) updated.featured = true;
       else delete updated.featured;
+      if (hot) updated.hot = true;
+      else delete updated.hot;
       return updated;
     });
     closeModals();

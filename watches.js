@@ -5,6 +5,7 @@ window.WATCHES = [
     "id": "tudor-geneve-chronograph",
     "name": "Tudor Geneve Chronograph",
     "gender": "him",
+    "hot": true,
     "source": "tudor-geneve-chronograph-1.jpg",
     "featured": true,
     "images": [
@@ -49,6 +50,7 @@ window.WATCHES = [
     "id": "michael-kors-mk5491",
     "name": "Michael Kors MK5491",
     "gender": "her",
+    "hot": true,
     "source": "michael-kors-mk5491-1.jpg",
     "featured": true,
     "images": [
@@ -138,6 +140,7 @@ window.WATCHES = [
       "him",
       "her"
     ],
+    "hot": true,
     "source": "cartier-tank-1.jpg",
     "featured": true,
     "images": [
@@ -237,6 +240,7 @@ window.WATCHES = [
     "id": "apple-watch-ultra-3-titanium-black-49mm",
     "name": "Apple Watch Ultra 3 Titanium Black 49mm",
     "gender": "him",
+    "hot": true,
     "source": "apple-watch-ultra-3-1.jpg",
     "featured": true,
     "images": [
@@ -292,6 +296,7 @@ window.WATCHES = [
     "id": "rolex-president-day-date",
     "name": "Rolex President Day-Date",
     "gender": "him",
+    "hot": true,
     "source": "rolex-president-day-date-1.jpg",
     "featured": true,
     "images": [
