@@ -154,10 +154,18 @@
             <h2 id="upi-pay-heading" class="upi-step__amount">Pay exactly <span id="upi-exact-amount">₹0</span></h2>
             <p class="upi-step__order" id="upi-order-label"></p>
 
-            <div class="upi-qr-wrap" id="upi-qr-wrap">
-              <img id="upi-qr-img" src="images/upi-qr.jpg" alt="Scan to pay via UPI (vaibhavjain7890@okaxis)" width="821" height="917" hidden>
-              <canvas id="upi-qr-canvas" width="240" height="240" aria-label="UPI payment QR code" hidden></canvas>
-              <div class="upi-qr-overlay" id="upi-demo-overlay" hidden>DEMO PRICES, DO NOT PAY</div>
+            <div class="upi-qr-stage">
+              <div class="upi-qr-wrap" id="upi-qr-wrap">
+                <img id="upi-qr-img" src="images/upi-qr.jpg" alt="Scan to pay via UPI (vaibhavjain7890@okaxis)" width="821" height="917" hidden>
+                <canvas id="upi-qr-canvas" width="240" height="240" aria-label="UPI payment QR code" hidden></canvas>
+                <div class="upi-qr-corners" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+                <div class="upi-qr-scanline" aria-hidden="true"></div>
+                <div class="upi-qr-overlay" id="upi-demo-overlay" hidden>DEMO PRICES, DO NOT PAY</div>
+              </div>
+              <p class="upi-qr-status" id="upi-qr-status">
+                <span class="upi-qr-status__dot" aria-hidden="true"></span>
+                <span>Scanner active &middot; Ready for UPI payment</span>
+              </p>
             </div>
 
             <div class="banner" id="upi-missing-notice" hidden>UPI ID not set</div>

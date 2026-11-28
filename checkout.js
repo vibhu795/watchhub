@@ -297,6 +297,12 @@
     $("checkout-form").hidden = true;
     $("checkout-btn").hidden = true;
     $("upi-step").hidden = false;
+    const qrWrap = $("upi-qr-wrap");
+    if (qrWrap) {
+      qrWrap.classList.remove("is-revealing");
+      void qrWrap.offsetWidth;
+      qrWrap.classList.add("is-revealing");
+    }
     $("utr-input").value = "";
     setFieldError("utr-input", "");
     $("err-utr").hidden = true;
