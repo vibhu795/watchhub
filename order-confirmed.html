@@ -129,15 +129,17 @@
       document.getElementById("screenshot-note").hidden = !isOnline;
 
       const meta = document.getElementById("confirm-meta");
-      const addrParts = [order.customer.address1, order.customer.address2, order.customer.city].filter(Boolean).join(", ");
-      const addressStr = `${addrParts}, ${order.customer.state} - ${order.customer.pin}`;
+      const cust = order.customer || {};
+      const addrParts = [cust.address1, cust.address2, cust.city].filter(Boolean).join(", ");
+      const addressStr = `${addrParts}, ${cust.state} - ${cust.pin}`;
       const metaLines = [
         `Order ID: ${order.orderId}`,
-        isOnline ? `Transaction ID (UTR): ${order.utr}` : "Payment mode: Cash on Delivery",
-        `Name: ${order.customer.fullName}`,
-        `Mobile: +91 ${order.customer.mobile}`,
+        isOnline ? `UTR (Transaction ID): ${order.utr}` : "Payment mode: Cash on Delivery",
+        `Name: ${cust.fullName}`,
+        `Mobile: +91 ${cust.mobile}`,
+        cust.email ? `Email: ${cust.email}` : "",
         `Address: ${addressStr}`
-      ];
+      ].filter(Boolean);
       metaLines.forEach((line) => {
         const p = document.createElement("p");
         p.style.margin = "0";
@@ -169,18 +171,30 @@
       totRow.innerHTML = `<span>Total</span><span>${store.formatPrice(order.total)}</span>`;
       itemsEl.appendChild(totRow);
 
-      // Build WhatsApp message (< 1500 chars)
+      // Build WhatsApp message with UTR and full customer/address details
       const inrNum = (n) => Number(n || 0).toLocaleString("en-IN");
       const itemLines = (order.items || [])
         .map((it, idx) => `${idx + 1}. ${it.name} x${it.qty} - \u20b9${inrNum(it.lineTotal)}`)
         .join("\n");
+
+      const shippingLines = [
+        "Customer & Shipping Details:",
+        `Name: ${cust.fullName || ""}`,
+        `Mobile: +91 ${cust.mobile || ""}`,
+        cust.email ? `Email: ${cust.email}` : "",
+        `Address Line 1: ${cust.address1 || ""}`,
+        cust.address2 ? `Address Line 2: ${cust.address2}` : "",
+        `City: ${cust.city || ""}`,
+        `State: ${cust.state || ""}`,
+        `PIN Code: ${cust.pin || ""}`,
+      ].filter(Boolean);
 
       const msg = isOnline
         ? [
             "Hello! I just placed an order.",
             "",
             "Payment is successfully done.",
-            `Transaction ID (UTR): ${order.utr}`,
+            `UTR (Transaction ID): ${order.utr}`,
             `Amount paid: \u20b9${inrNum(order.total)}`,
             `Order ID: ${order.orderId}`,
             "",
@@ -188,9 +202,7 @@
             itemLines,
             `Total: \u20b9${inrNum(order.total)}`,
             "",
-            `Name: ${order.customer.fullName}`,
-            `Mobile: ${order.customer.mobile}`,
-            `Address: ${addressStr}`,
+            ...shippingLines,
             "Payment mode: UPI (QR)"
           ].join("\n")
         : [
@@ -203,9 +215,7 @@
             itemLines,
             `Total: \u20b9${inrNum(order.total)}`,
             "",
-            `Name: ${order.customer.fullName}`,
-            `Mobile: ${order.customer.mobile}`,
-            `Address: ${addressStr}`,
+            ...shippingLines,
             "Payment mode: Cash on Delivery"
           ].join("\n");
 

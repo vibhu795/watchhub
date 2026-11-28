@@ -348,9 +348,55 @@
     $("checkout-btn").hidden = false;
   });
 
+  function validateUtr(utr, customer) {
+    if (!/^\d{12}$/.test(utr)) {
+      return "Enter the exact 12-digit numeric UPI transaction ID (UTR).";
+    }
+    if (new Set(utr).size < 4) {
+      return "Invalid UTR: repeated or dummy digit patterns are not accepted.";
+    }
+    if (/(.)\1{4,}/.test(utr) || /^(\d)\1(\d)\2(\d)\3(\d)\4(\d)\5(\d)\6$/.test(utr)) {
+      return "Invalid UTR: consecutive repeated digits are not accepted.";
+    }
+    if (/^(\d{1,6})\1+$/.test(utr) || utr === utr.split("").reverse().join("")) {
+      return "Invalid UTR: repeating or mirrored sequences are not accepted.";
+    }
+    // Reject 5+ consecutive ascending or descending digits (including wrap-around like 89012 / 21098)
+    let ascRun = 1;
+    let descRun = 1;
+    for (let i = 1; i < utr.length; i++) {
+      const prev = Number(utr[i - 1]);
+      const curr = Number(utr[i]);
+      ascRun = (curr === (prev + 1) % 10) ? ascRun + 1 : 1;
+      descRun = (curr === (prev + 9) % 10) ? descRun + 1 : 1;
+      if (ascRun >= 5 || descRun >= 5) {
+        return "Invalid UTR: sequential numbers like 123456... are not accepted. Enter your real 12-digit UTR from your UPI app.";
+      }
+    }
+    if (customer?.mobile && utr.includes(customer.mobile)) {
+      return "Invalid UTR: cannot be your mobile number.";
+    }
+    if (customer?.pin && utr === customer.pin + customer.pin) {
+      return "Invalid UTR: cannot be your PIN code.";
+    }
+    try {
+      const raw = localStorage.getItem(ORDERS_KEY);
+      const list = raw ? JSON.parse(raw) : [];
+      if (Array.isArray(list) && list.some((o) => o && o.utr === utr)) {
+        return "This UTR has already been submitted for a previous order.";
+      }
+    } catch {}
+    return "";
+  }
+
   $("utr-input")?.addEventListener("input", (e) => {
     e.target.value = e.target.value.replace(/\D/g, "").slice(0, 12);
-    if (/^\d{12}$/.test(e.target.value)) {
+    if (e.target.value.length === 12) {
+      const err = validateUtr(e.target.value, pendingOrderDraft?.customer);
+      $("err-utr").textContent = err;
+      $("err-utr").hidden = !err;
+      e.target.setAttribute("aria-invalid", err ? "true" : "false");
+    } else {
       $("err-utr").hidden = true;
       e.target.setAttribute("aria-invalid", "false");
     }
@@ -388,8 +434,9 @@
     e.preventDefault();
     if (submitting || !pendingOrderDraft) return;
     const utr = $("utr-input").value.trim();
-    if (!/^\d{12}$/.test(utr)) {
-      $("err-utr").textContent = "Enter the 12-digit numeric UPI transaction ID (UTR).";
+    const utrErr = validateUtr(utr, pendingOrderDraft.customer);
+    if (utrErr) {
+      $("err-utr").textContent = utrErr;
       $("err-utr").hidden = false;
       $("utr-input").setAttribute("aria-invalid", "true");
       $("utr-input").focus();
