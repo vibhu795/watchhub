@@ -295,7 +295,7 @@
     image.height = img.height;
     image.decoding = "async";
     image.loading = eager ? "eager" : "lazy";
-    if (eager) image.fetchPriority = "high";
+    image.fetchPriority = eager ? "high" : "low";
     if (objectPos) image.style.objectPosition = objectPos;
     pic.appendChild(image);
     return pic;
@@ -590,7 +590,7 @@
 
       items.forEach((watch, idx) => {
         const slide = el("div", "carousel__slide");
-        const card = createWatchCard(watch, "(max-width: 639px) 72vw, 340px", idx < 2);
+        const card = createWatchCard(watch, "(max-width: 639px) 72vw, 340px", idx === 0);
         const mediaBtn = card.querySelector(".watch-box__media");
         if (mediaBtn) {
           mediaBtn.addEventListener("click", (e) => {
@@ -864,42 +864,48 @@
     const items = Array.isArray(cfg.PHOTO_GALLERY) ? cfg.PHOTO_GALLERY : [];
     if (!tabReviews || !tabGallery || !reviewsPanel || !galleryPanel || !grid) return;
 
-    items.forEach((item) => {
-      const card = el("article", "gallery-card");
-      const media = el("div", item.type === "video" ? "gallery-card__media gallery-card__media--video" : "gallery-card__media");
+    let galleryBuilt = false;
+    function ensureGalleryBuilt() {
+      if (galleryBuilt) return;
+      galleryBuilt = true;
+      items.forEach((item) => {
+        const card = el("article", "gallery-card");
+        const media = el("div", item.type === "video" ? "gallery-card__media gallery-card__media--video" : "gallery-card__media");
 
-      if (item.type === "video") {
-        const video = el("video", "gallery-card__video");
-        video.src = item.src;
-        if (item.poster) video.poster = item.poster;
-        video.controls = true;
-        video.playsInline = true;
-        video.preload = "metadata";
-        video.setAttribute("aria-label", item.title || "Watch Hub Video");
-        media.appendChild(video);
-      } else {
-        const btn = el("button", "gallery-card__btn");
-        btn.type = "button";
-        btn.setAttribute("aria-label", `View ${item.title || "photo"}`);
-        const img = el("img", "gallery-card__img");
-        img.src = item.src;
-        img.alt = item.alt || item.title || "Watch Hub photo";
-        img.loading = "lazy";
-        img.decoding = "async";
-        btn.appendChild(img);
-        btn.addEventListener("click", () => openGalleryLightbox(item, btn));
-        media.appendChild(btn);
-      }
+        if (item.type === "video") {
+          const video = el("video", "gallery-card__video");
+          video.src = item.src;
+          if (item.poster) video.poster = item.poster;
+          video.controls = true;
+          video.playsInline = true;
+          video.preload = "none";
+          video.setAttribute("aria-label", item.title || "Watch Hub Video");
+          media.appendChild(video);
+        } else {
+          const btn = el("button", "gallery-card__btn");
+          btn.type = "button";
+          btn.setAttribute("aria-label", `View ${item.title || "photo"}`);
+          const img = el("img", "gallery-card__img");
+          img.src = item.src;
+          img.alt = item.alt || item.title || "Watch Hub photo";
+          img.loading = "lazy";
+          img.decoding = "async";
+          btn.appendChild(img);
+          btn.addEventListener("click", () => openGalleryLightbox(item, btn));
+          media.appendChild(btn);
+        }
 
-      const meta = el("div", "gallery-card__meta");
-      if (item.title) meta.appendChild(el("h3", "feature-card__title", item.title));
-      if (item.caption) meta.appendChild(el("p", "feature-card__text", item.caption));
-      card.append(media, meta);
-      grid.appendChild(card);
-    });
+        const meta = el("div", "gallery-card__meta");
+        if (item.title) meta.appendChild(el("h3", "feature-card__title", item.title));
+        if (item.caption) meta.appendChild(el("p", "feature-card__text", item.caption));
+        card.append(media, meta);
+        grid.appendChild(card);
+      });
+    }
 
     switchReviewsTab = (mode, shouldScroll) => {
       const showGallery = mode === "gallery";
+      if (showGallery) ensureGalleryBuilt();
       tabReviews.classList.toggle("is-active", !showGallery);
       tabReviews.setAttribute("aria-selected", String(!showGallery));
       tabGallery.classList.toggle("is-active", showGallery);
