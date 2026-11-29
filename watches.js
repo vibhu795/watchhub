@@ -2,6 +2,56 @@
 // Replace demoPrice: true with demoPrice: false once you enter your real prices.
 window.WATCHES = [
   {
+    "id": "tissot-prx-limited-edition-green",
+    "name": "Tissot PRX Limited Edition Green",
+    "gender": "him",
+    "source": "tissot-prx-limited-edition-green-1.jpg",
+    "featured": true,
+    "images": [
+      {
+        "fallback": "images/tissot-prx-limited-edition-green-1.jpg",
+        "webp": [],
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "fallback": "images/tissot-prx-limited-edition-green-2.jpg",
+        "webp": [],
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "fallback": "images/tissot-prx-limited-edition-green-3.jpg",
+        "webp": [],
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "fallback": "images/tissot-prx-limited-edition-green-4.jpg",
+        "webp": [],
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "fallback": "images/tissot-prx-limited-edition-green-5.jpg",
+        "webp": [],
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "fallback": "images/tissot-prx-limited-edition-green-6.jpg",
+        "webp": [],
+        "width": 1024,
+        "height": 1024
+      }
+    ],
+    "price": 2250,
+    "demoPrice": false,
+    "objectPosition": "50% 50%",
+    "note": "Emerald green sunburst dial with date window, brushed tonneau stainless steel case, integrated bracelet & Tissot box packaging.",
+    "inStock": true
+  },
+  {
     "id": "cartier-tortue",
     "name": "Cartier Tortue",
     "gender": "her",
