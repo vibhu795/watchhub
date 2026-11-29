@@ -5,21 +5,23 @@
   const ADMIN_KEY = "watch_hub_admin_cfg";
   const SESSION_AUTH_KEY = "watch_hub_admin_session";
   const CATALOG_SYNC_KEY = "watch_hub_catalog_sync";
+  const GALLERY_SYNC_KEY = "watch_hub_gallery_sync";
   const ANALYTICS_KEY = "watch_hub_analytics";
   const ORDERS_KEY = "watch_store_orders";
   const CART_KEY = "watch_store_cart";
   const WISH_KEY = "watch_store_wishlist";
 
-  // SHA-256 digests for Admin ID ("admin") and Password ("WatchHub@2026")
-  const ADMIN_ID_HASH = "8c6976e5b5410415bde908bd4dee15dfb167a9c873fc4bb8a81f6f2ab448a918";
-  const ADMIN_PW_HASH = "8348efd5f26f3efe6402f223d697fe62c14d23b6d8255e5b70652f6f6187da07";
-  const SESSION_TOKEN = "wh_adm_8348efd5";
+  // SHA-256 digests for Admin ID ("vaibhavjain9") and Password ("vibhu7890@")
+  const ADMIN_ID_HASH = "32d7e43e27fb5eef2022c652f363190e761ecb429b26a2de8f7fc7c2b961311e";
+  const ADMIN_PW_HASH = "74c87fb56a651c73b2b10667b39885b8a0ebef05e1d2bf0093b63fe9e0886fdd";
+  const SESSION_TOKEN = "wh_adm_74c87fb5";
 
   const inr = new Intl.NumberFormat("en-IN", { style: "currency", currency: "INR", maximumFractionDigits: 0 });
   const $ = (id) => document.getElementById(id);
 
   let gh = { repo: String(cfg.ADMIN_REPO || "").trim(), branch: String(cfg.ADMIN_BRANCH || "main").trim() || "main", token: "" };
   let catalog = [];
+  let galleryItems = [];
   let filterMode = "all";
   let searchQuery = "";
   let orderFilter = "all";
@@ -829,14 +831,126 @@
     }
   }
 
+  function loadGalleryItems() {
+    const sync = readJsonStorage(GALLERY_SYNC_KEY, null);
+    if (sync && !sync.savedToDisk && Array.isArray(sync.list)) return sync.list.map((x) => ({ ...x }));
+    return Array.isArray(cfg.PHOTO_GALLERY) ? cfg.PHOTO_GALLERY.map((x) => ({ ...x })) : [];
+  }
+
+  function renderAdminGallery() {
+    const listEl = $("admin-gallery-list");
+    if (!listEl) return;
+    listEl.innerHTML = "";
+    if (!galleryItems.length) {
+      listEl.appendChild(el("p", "drawer__empty", "No photos in the gallery yet. Click + Add Gallery Photo."));
+      return;
+    }
+    galleryItems.forEach((item, idx) => {
+      const card = el("article", "gallery-card");
+      const media = el("div", item.type === "video" ? "gallery-card__media gallery-card__media--video" : "gallery-card__media");
+      if (item.type === "video") {
+        const video = el("video", "gallery-card__video");
+        video.src = item.src;
+        if (item.poster) video.poster = item.poster;
+        video.controls = true;
+        video.preload = "none";
+        media.appendChild(video);
+      } else {
+        const img = el("img", "gallery-card__img");
+        img.src = item.src;
+        img.alt = item.alt || item.title || "Gallery photo";
+        img.loading = "lazy";
+        media.appendChild(img);
+      }
+      const meta = el("div", "gallery-card__meta");
+      meta.appendChild(el("h3", "feature-card__title", item.title || "Watch Hub Photo"));
+      if (item.caption) meta.appendChild(el("p", "feature-card__text", item.caption));
+      const rem = el("button", "btn-pill btn-pill--sm btn-pill--ghost", "Remove");
+      rem.type = "button";
+      rem.style.marginTop = "6px";
+      rem.style.color = "var(--danger)";
+      rem.addEventListener("click", () => {
+        if (!confirm(`Remove "${item.title || "this item"}" from Photo Gallery?`)) return;
+        saveGalleryList(galleryItems.filter((_, i) => i !== idx), `Remove gallery item: ${item.title || idx}`);
+      });
+      meta.appendChild(rem);
+      card.append(media, meta);
+      listEl.appendChild(card);
+    });
+  }
+
+  async function saveGalleryList(nextList, message, uploadItem = null) {
+    let savedToDisk = false;
+    try {
+      const res = await fetch("/api/gallery", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "X-Admin-Token": SESSION_TOKEN },
+        body: JSON.stringify({ items: nextList, ...(uploadItem || {}) }),
+      });
+      savedToDisk = res.ok;
+    } catch {}
+    if (!isPreview && gh.token) {
+      try {
+        const file = await ghFetch(`/contents/site-config.js?ref=${encodeURIComponent(gh.branch)}`);
+        const text = b64DecodeUtf8(file.content);
+        const nextBlock = `  PHOTO_GALLERY: ${JSON.stringify(nextList, null, 4).replace(/^/gm, "  ").trimStart()}`;
+        const updatedText = text.replace(/  PHOTO_GALLERY:\s*\[[\s\S]*?\n  \]/, nextBlock);
+        const refData = await ghFetch(`/git/ref/heads/${encodeURIComponent(gh.branch)}`);
+        const headSha = refData.object.sha;
+        const commitData = await ghFetch(`/git/commits/${headSha}`);
+        const treeItems = [];
+        if (uploadItem?.imagePath && uploadItem?.imageBase64) {
+          const imgBlob = await ghFetch("/git/blobs", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ content: uploadItem.imageBase64, encoding: "base64" }),
+          });
+          treeItems.push({ path: uploadItem.imagePath, mode: "100644", type: "blob", sha: imgBlob.sha });
+        }
+        const cfgBlob = await ghFetch("/git/blobs", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ content: b64EncodeUtf8(updatedText), encoding: "base64" }),
+        });
+        treeItems.push({ path: "site-config.js", mode: "100644", type: "blob", sha: cfgBlob.sha });
+        const treeRes = await ghFetch("/git/trees", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ base_tree: commitData.tree.sha, tree: treeItems }),
+        });
+        const newCommit = await ghFetch("/git/commits", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message, tree: treeRes.sha, parents: [headSha] }),
+        });
+        await ghFetch(`/git/refs/heads/${encodeURIComponent(gh.branch)}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ sha: newCommit.sha }),
+        });
+        savedToDisk = true;
+      } catch (err) {
+        showError(err.message || "Could not update site-config.js on GitHub.");
+      }
+    }
+    galleryItems = nextList;
+    writeJsonStorage(GALLERY_SYNC_KEY, { ts: Date.now(), savedToDisk, list: galleryItems });
+    renderAdminGallery();
+    showStatus(savedToDisk
+      ? "Photo Gallery updated and synced to storefront."
+      : "Photo Gallery updated in browser storage and synced to storefront.");
+  }
+
   function startLocalCatalog() {
     isPreview = true;
     catalog = Array.isArray(window.WATCHES) ? window.WATCHES.map((w) => ({ ...w })) : [];
+    galleryItems = loadGalleryItems();
     $("admin-conn-badge").textContent = "Admin Verified";
     $("admin-conn-badge").classList.add("is-connected");
     $("admin-setup").hidden = true;
     $("disconnect-btn").hidden = true;
     renderInventory();
+    renderAdminGallery();
   }
 
   function switchAdminTab(tab) {
@@ -849,6 +963,7 @@
     $("admin-view-overview").hidden = tab !== "overview";
     $("admin-view-orders").hidden = tab !== "orders";
     $("admin-view-inventory").hidden = tab !== "inventory";
+    $("admin-view-gallery").hidden = tab !== "gallery";
   }
 
   function unlockAdminPanel() {
@@ -1035,13 +1150,55 @@
   const closeModals = () => {
     $("add-backdrop").hidden = true;
     $("edit-backdrop").hidden = true;
+    if ($("gallery-add-backdrop")) $("gallery-add-backdrop").hidden = true;
     document.body.classList.remove("modal-open");
   };
   $("add-close")?.addEventListener("click", closeModals);
   $("edit-close")?.addEventListener("click", closeModals);
+  $("gallery-add-close")?.addEventListener("click", closeModals);
   $("add-backdrop")?.addEventListener("click", (e) => { if (e.target === $("add-backdrop")) closeModals(); });
   $("edit-backdrop")?.addEventListener("click", (e) => { if (e.target === $("edit-backdrop")) closeModals(); });
+  $("gallery-add-backdrop")?.addEventListener("click", (e) => { if (e.target === $("gallery-add-backdrop")) closeModals(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModals(); });
+
+  $("open-add-gallery")?.addEventListener("click", () => {
+    $("gallery-add-backdrop").hidden = false;
+    document.body.classList.add("modal-open");
+    $("gal-title")?.focus();
+  });
+
+  $("gallery-add-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const file = $("gal-photo")?.files?.[0];
+    const title = $("gal-title")?.value.trim();
+    const caption = $("gal-caption")?.value.trim() || "";
+    if (!file || !title) {
+      showError("Select a gallery photo and enter a title.");
+      return;
+    }
+    $("gal-submit-btn").disabled = true;
+    try {
+      const jpg = await resizeImageToBlob(file, 1080, "image/jpeg", 0.86);
+      const b64 = b64EncodeBytes(new Uint8Array(await jpg.blob.arrayBuffer()));
+      const slug = `${slugify(title)}-${Date.now().toString(36).slice(-4)}`;
+      const imgPath = `images/gallery-${slug}.jpg`;
+      const dataUrl = `data:image/jpeg;base64,${b64}`;
+      const diskItem = { type: "image", src: imgPath, alt: title, title, caption };
+      const diskList = [...galleryItems, diskItem];
+      await saveGalleryList(diskList, `Add gallery photo: ${title}`, { imagePath: imgPath, imageBase64: b64 });
+      if (!readJsonStorage(GALLERY_SYNC_KEY, {})?.savedToDisk) {
+        galleryItems[galleryItems.length - 1] = { ...diskItem, src: dataUrl };
+        writeJsonStorage(GALLERY_SYNC_KEY, { ts: Date.now(), savedToDisk: false, list: galleryItems });
+        renderAdminGallery();
+      }
+      $("gallery-add-form").reset();
+      closeModals();
+    } catch (err) {
+      showError(err.message || "Could not add gallery photo.");
+    } finally {
+      $("gal-submit-btn").disabled = false;
+    }
+  });
 
   $("add-form")?.addEventListener("submit", (e) => {
     e.preventDefault();

@@ -74,6 +74,7 @@
           <button type="button" class="filter-pill is-active" id="admin-tab-overview" role="tab" aria-selected="true" data-admin-tab="overview">Overview &amp; Analytics</button>
           <button type="button" class="filter-pill" id="admin-tab-orders" role="tab" aria-selected="false" data-admin-tab="orders">Orders <span id="admin-orders-tab-count"></span></button>
           <button type="button" class="filter-pill" id="admin-tab-inventory" role="tab" aria-selected="false" data-admin-tab="inventory">Inventory CRM</button>
+          <button type="button" class="filter-pill" id="admin-tab-gallery" role="tab" aria-selected="false" data-admin-tab="gallery">Photo Gallery</button>
         </div>
 
         <div class="banner banner--error" id="admin-error" role="alert" hidden>
@@ -194,6 +195,18 @@
             <div class="admin-list" id="admin-list"></div>
           </section>
         </section>
+
+        <!-- Tab 4: Photo Gallery Manager -->
+        <section id="admin-view-gallery" class="admin-tab-view" hidden>
+          <div class="filter-bar" style="margin-top:8px;margin-bottom:20px">
+            <div>
+              <h2 style="margin:0;font-size:20px">Brand &amp; Buyer Photo Gallery</h2>
+              <p style="margin:4px 0 0;font-size:13px;color:var(--text-secondary)">Add new photos or remove existing gallery cards shown on the storefront.</p>
+            </div>
+            <button type="button" class="btn-pill btn-pill--sm" id="open-add-gallery">+ Add Gallery Photo</button>
+          </div>
+          <div class="photo-gallery-grid" id="admin-gallery-list"></div>
+        </section>
       </div>
     </div>
   </main>
@@ -295,6 +308,30 @@
           <button type="submit" class="btn-pill" id="edit-save-btn">Save changes</button>
           <button type="button" class="btn-pill btn-pill--ghost" id="edit-delete-btn" style="color:var(--danger)">Delete watch</button>
         </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="sheet-backdrop" id="gallery-add-backdrop" hidden>
+    <div class="sheet" id="gallery-add-sheet" role="dialog" aria-modal="true" aria-labelledby="gallery-add-title" style="max-width:500px;padding:26px">
+      <button type="button" class="sheet__close" id="gallery-add-close" aria-label="Close">
+        <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <h2 id="gallery-add-title" style="margin:0 0 18px;font-size:24px">Add Photo to Gallery</h2>
+      <form id="gallery-add-form" class="form-grid" novalidate>
+        <div class="field">
+          <label class="field__label" for="gal-photo">Photo (camera or gallery)</label>
+          <input class="field__input" id="gal-photo" type="file" accept="image/*" required>
+        </div>
+        <div class="field">
+          <label class="field__label" for="gal-title">Title</label>
+          <input class="field__input" id="gal-title" type="text" placeholder="e.g. Authentic Wrist Check" required>
+        </div>
+        <div class="field">
+          <label class="field__label" for="gal-caption">Caption (optional)</label>
+          <input class="field__input" id="gal-caption" type="text" placeholder="Short description shown under the photo...">
+        </div>
+        <button type="submit" class="btn-pill" id="gal-submit-btn" style="margin-top:6px">Upload &amp; Add Photo</button>
       </form>
     </div>
   </div>

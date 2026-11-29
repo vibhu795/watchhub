@@ -7,6 +7,7 @@
   const ANALYTICS_KEY = "watch_hub_analytics";
   const SESSION_KEY = "watch_hub_session_counted";
   const CATALOG_SYNC_KEY = "watch_hub_catalog_sync";
+  const GALLERY_SYNC_KEY = "watch_hub_gallery_sync";
 
   function dedupeWatches(rawList) {
     const seen = new Set();
@@ -751,7 +752,7 @@
         return;
       }
       list.forEach((watch) => {
-        grid.appendChild(createWatchCard(watch, "(max-width: 639px) 90vw, (max-width: 1023px) 44vw, 340px", false));
+        grid.appendChild(createWatchCard(watch, "(max-width: 639px) 46vw, (max-width: 1023px) 44vw, 340px", false));
       });
       syncHeartButtons();
     }
@@ -864,13 +865,25 @@
     const galleryPanel = $("photo-gallery");
     const grid = $("photo-gallery-grid");
     const subtitle = $("reviews-subtitle");
-    const items = Array.isArray(cfg.PHOTO_GALLERY) ? cfg.PHOTO_GALLERY : [];
     if (!tabReviews || !tabGallery || !reviewsPanel || !galleryPanel || !grid) return;
 
+    function getGalleryItems() {
+      try {
+        const raw = localStorage.getItem(GALLERY_SYNC_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && !parsed.savedToDisk && Array.isArray(parsed.list)) return parsed.list;
+        }
+      } catch {}
+      return Array.isArray(cfg.PHOTO_GALLERY) ? cfg.PHOTO_GALLERY : [];
+    }
+
     let galleryBuilt = false;
-    function ensureGalleryBuilt() {
-      if (galleryBuilt) return;
+    function buildGallery(force = false) {
+      if (galleryBuilt && !force) return;
       galleryBuilt = true;
+      grid.innerHTML = "";
+      const items = getGalleryItems();
       items.forEach((item) => {
         const card = el("article", "gallery-card");
         const media = el("div", item.type === "video" ? "gallery-card__media gallery-card__media--video" : "gallery-card__media");
@@ -906,9 +919,11 @@
       });
     }
 
+    window.addEventListener("store:gallery-changed", () => buildGallery(true));
+
     switchReviewsTab = (mode, shouldScroll) => {
       const showGallery = mode === "gallery";
-      if (showGallery) ensureGalleryBuilt();
+      if (showGallery) buildGallery(false);
       tabReviews.classList.toggle("is-active", !showGallery);
       tabReviews.setAttribute("aria-selected", String(!showGallery));
       tabGallery.classList.toggle("is-active", showGallery);
@@ -1318,6 +1333,10 @@
   handleHash();
   window.addEventListener("hashchange", handleHash);
   window.addEventListener("storage", (e) => {
+    if (e.key === GALLERY_SYNC_KEY) {
+      window.dispatchEvent(new CustomEvent("store:gallery-changed"));
+      return;
+    }
     if (e.key !== CATALOG_SYNC_KEY || !e.newValue) return;
     try {
       const sync = JSON.parse(e.newValue);
