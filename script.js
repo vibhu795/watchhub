@@ -426,8 +426,8 @@
         footerLinks.appendChild(a);
       }
       if (mail) {
-        const a = el("a", "footer__link", mail);
-        a.href = `mailto:${mail}`;
+        const a = el("a", "footer__link", `For any query: ${mail}`);
+        a.href = `mailto:${mail}?subject=${encodeURIComponent("Watch Hub Query")}`;
         footerLinks.appendChild(a);
       }
     }

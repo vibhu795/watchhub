@@ -3,7 +3,7 @@
 window.SITE_CONFIG = {
   BRAND_NAME: "Watch Hub",
   WHATSAPP_NUMBER: "918146065407",
-  EMAIL: "",
+  EMAIL: "vaibhavjain7890@gmail.com",
   UPI_ID: "vaibhavjain7890@okaxis",
   PAYEE_NAME: "Vaibhav Jain",
   UPI_QR_IMAGE: "images/upi-qr.jpg", // Set to "" to auto-generate an amount-locked QR instead
