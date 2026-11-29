@@ -2,6 +2,50 @@
 // Replace demoPrice: true with demoPrice: false once you enter your real prices.
 window.WATCHES = [
   {
+    "id": "cartier-tortue",
+    "name": "Cartier Tortue",
+    "gender": "her",
+    "source": "cartier-tortue-1.jpg",
+    "featured": true,
+    "images": [
+      {
+        "fallback": "images/cartier-tortue-1.jpg",
+        "webp": [],
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "fallback": "images/cartier-tortue-2.jpg",
+        "webp": [],
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "fallback": "images/cartier-tortue-3.jpg",
+        "webp": [],
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "fallback": "images/cartier-tortue-4.jpg",
+        "webp": [],
+        "width": 1024,
+        "height": 1024
+      },
+      {
+        "fallback": "images/cartier-tortue-5.jpg",
+        "webp": [],
+        "width": 1024,
+        "height": 1024
+      }
+    ],
+    "price": 1999,
+    "demoPrice": false,
+    "objectPosition": "50% 50%",
+    "note": "Signature crystal-studded rose-gold bezel with Roman numeral dial, two-tone stainless steel & rose-gold bracelet, and Cartier presentation box.",
+    "inStock": true
+  },
+  {
     "id": "patek-philippe-tonneau",
     "name": "Patek Philippe Tonneau",
     "gender": "him",
