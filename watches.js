@@ -2,6 +2,80 @@
 // Replace demoPrice: true with demoPrice: false once you enter your real prices.
 window.WATCHES = [
   {
+    "id": "patek-philippe-tonneau",
+    "name": "Patek Philippe Tonneau",
+    "gender": "him",
+    "source": "patek-philippe-tonneau-1.jpg",
+    "featured": true,
+    "images": [
+      {
+        "fallback": "images/patek-philippe-tonneau-1.jpg",
+        "webp": [],
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "fallback": "images/patek-philippe-tonneau-2.jpg",
+        "webp": [],
+        "width": 817,
+        "height": 1024
+      },
+      {
+        "fallback": "images/patek-philippe-tonneau-3.jpg",
+        "webp": [],
+        "width": 771,
+        "height": 1024
+      },
+      {
+        "fallback": "images/patek-philippe-tonneau-4.jpg",
+        "webp": [],
+        "width": 847,
+        "height": 1024
+      },
+      {
+        "fallback": "images/patek-philippe-tonneau-5.jpg",
+        "webp": [],
+        "width": 858,
+        "height": 1024
+      },
+      {
+        "fallback": "images/patek-philippe-tonneau-6.jpg",
+        "webp": [],
+        "width": 851,
+        "height": 1024
+      },
+      {
+        "fallback": "images/patek-philippe-tonneau-7.jpg",
+        "webp": [],
+        "width": 860,
+        "height": 1024
+      },
+      {
+        "fallback": "images/patek-philippe-tonneau-8.jpg",
+        "webp": [],
+        "width": 857,
+        "height": 1024
+      },
+      {
+        "fallback": "images/patek-philippe-tonneau-9.jpg",
+        "webp": [],
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "fallback": "images/patek-philippe-tonneau-10.jpg",
+        "webp": [],
+        "width": 779,
+        "height": 1024
+      }
+    ],
+    "price": 1849,
+    "demoPrice": false,
+    "objectPosition": "50% 50%",
+    "note": "Signature rounded square tonneau cushion case with stainless steel bracelet & box presentation across gold, silver, two-tone, and black finishes.",
+    "inStock": true
+  },
+  {
     "id": "tudor-geneve-chronograph",
     "name": "Tudor Geneve Chronograph",
     "gender": "him",
