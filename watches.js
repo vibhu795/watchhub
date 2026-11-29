@@ -49,7 +49,8 @@ window.WATCHES = [
     "demoPrice": false,
     "objectPosition": "50% 50%",
     "note": "Emerald green sunburst dial with date window, brushed tonneau stainless steel case, integrated bracelet & Tissot box packaging.",
-    "inStock": true
+    "inStock": true,
+    "mrp": 3375
   },
   {
     "id": "cartier-tortue",
@@ -93,7 +94,8 @@ window.WATCHES = [
     "demoPrice": false,
     "objectPosition": "50% 50%",
     "note": "Signature crystal-studded rose-gold bezel with Roman numeral dial, two-tone stainless steel & rose-gold bracelet, and Cartier presentation box.",
-    "inStock": true
+    "inStock": true,
+    "mrp": 2999
   },
   {
     "id": "patek-philippe-tonneau",
@@ -167,7 +169,8 @@ window.WATCHES = [
     "demoPrice": false,
     "objectPosition": "50% 50%",
     "note": "Signature rounded square tonneau cushion case with stainless steel bracelet & box presentation across gold, silver, two-tone, and black finishes.",
-    "inStock": true
+    "inStock": true,
+    "mrp": 2774
   },
   {
     "id": "tudor-geneve-chronograph",
@@ -212,7 +215,8 @@ window.WATCHES = [
     "demoPrice": false,
     "objectPosition": "50% 50%",
     "note": "",
-    "inStock": true
+    "inStock": true,
+    "mrp": 3750
   },
   {
     "id": "michael-kors-mk5491",
@@ -273,7 +277,8 @@ window.WATCHES = [
     "price": 1850,
     "demoPrice": false,
     "objectPosition": "50% 50%",
-    "note": ""
+    "note": "",
+    "mrp": 2775
   },
   {
     "id": "fossil-premium-luxury-automatic-watch-for-her",
@@ -298,7 +303,8 @@ window.WATCHES = [
     "price": 2850,
     "demoPrice": false,
     "objectPosition": "50% 50%",
-    "note": ""
+    "note": "",
+    "mrp": 4275
   },
   {
     "id": "cartier-tank",
@@ -339,7 +345,8 @@ window.WATCHES = [
     "price": 1899,
     "demoPrice": false,
     "objectPosition": "50% 50%",
-    "note": "Unisex Watch"
+    "note": "Unisex Watch",
+    "mrp": 2849
   },
   {
     "id": "longines-elegance-for-her",
@@ -364,7 +371,8 @@ window.WATCHES = [
     "price": 1899,
     "demoPrice": false,
     "objectPosition": "50% 50%",
-    "note": ""
+    "note": "",
+    "mrp": 2849
   },
   {
     "id": "rado-diastar-chronograph",
@@ -401,7 +409,8 @@ window.WATCHES = [
     "price": 2200,
     "demoPrice": false,
     "objectPosition": "50% 50%",
-    "note": ""
+    "note": "",
+    "mrp": 3300
   },
   {
     "id": "apple-watch-ultra-3-titanium-black-49mm",
@@ -457,7 +466,8 @@ window.WATCHES = [
     "price": 2899,
     "demoPrice": false,
     "objectPosition": "50% 50%",
-    "note": "• 1:1 Master Replica\n• Boot On/Off Apple Logo — ULTRA 3 + Apple Logo Printed Backside Like Original\n• 2.25 X Retina Pro Display + AoD\n• 2 Straps In The Box: New Trail Loop Strap + Ocean Silicon Strap\n• Bluetooth Calling + Dialer + Call Receive (Noise-free Voice With Noise Cancellation Mic)\n• Sports Tracking + Heart Sensor + SpO2 Monitor + Sleep Monitor\n• Message Notifications From Different Social Media Apps\n• Battery Capacity 380mAh · Charging Time 2 hours\n• Box Includes: Watch Dial + 1pc Ocean Silicon Strap + 1pc New Trail Loop Strap + Charger\n• Siri + Android Gemini Voice Assistant\n• Multiple Menu Style + Calculator + Games Add-ons\n• Note: Use 1A (1 Ampere) Charging Adaptor to charge the watch"
+    "note": "• 1:1 Master Replica\n• Boot On/Off Apple Logo — ULTRA 3 + Apple Logo Printed Backside Like Original\n• 2.25 X Retina Pro Display + AoD\n• 2 Straps In The Box: New Trail Loop Strap + Ocean Silicon Strap\n• Bluetooth Calling + Dialer + Call Receive (Noise-free Voice With Noise Cancellation Mic)\n• Sports Tracking + Heart Sensor + SpO2 Monitor + Sleep Monitor\n• Message Notifications From Different Social Media Apps\n• Battery Capacity 380mAh · Charging Time 2 hours\n• Box Includes: Watch Dial + 1pc Ocean Silicon Strap + 1pc New Trail Loop Strap + Charger\n• Siri + Android Gemini Voice Assistant\n• Multiple Menu Style + Calculator + Games Add-ons\n• Note: Use 1A (1 Ampere) Charging Adaptor to charge the watch",
+    "mrp": 4349
   },
   {
     "id": "rolex-president-day-date",
@@ -506,7 +516,8 @@ window.WATCHES = [
     "price": 3750,
     "demoPrice": false,
     "objectPosition": "50% 50%",
-    "note": ""
+    "note": "",
+    "mrp": 5625
   },
   {
     "id": "casio-illuminator-ae1200",
@@ -531,7 +542,8 @@ window.WATCHES = [
     "price": 1550,
     "demoPrice": false,
     "objectPosition": "50% 50%",
-    "note": ""
+    "note": "",
+    "mrp": 2325
   },
   {
     "id": "rolex-submariner-golden-green-dial",
@@ -598,7 +610,8 @@ window.WATCHES = [
     "price": 2150,
     "demoPrice": false,
     "objectPosition": "50% 45%",
-    "note": ""
+    "note": "",
+    "mrp": 3225
   },
   {
     "id": "rado-centrix-open-heart-jubile",
@@ -635,7 +648,8 @@ window.WATCHES = [
     "price": 3620,
     "demoPrice": false,
     "objectPosition": "50% 50%",
-    "note": ""
+    "note": "",
+    "mrp": 5430
   },
   {
     "id": "fossil-townsman-open-heart",
@@ -684,7 +698,8 @@ window.WATCHES = [
     "price": 2500,
     "demoPrice": false,
     "objectPosition": "50% 50%",
-    "note": ""
+    "note": "",
+    "mrp": 3750
   },
   {
     "id": "rolex-couple-watch",
@@ -736,7 +751,8 @@ window.WATCHES = [
     "price": 3099,
     "demoPrice": false,
     "objectPosition": "50% 50%",
-    "note": "For Him & Her Gift Set"
+    "note": "For Him & Her Gift Set",
+    "mrp": 4649
   },
   {
     "id": "emporio-armani",
@@ -791,7 +807,8 @@ window.WATCHES = [
     "price": 2050,
     "demoPrice": false,
     "objectPosition": "50% 50%",
-    "note": ""
+    "note": "",
+    "mrp": 3075
   },
   {
     "id": "rolex-daytona-oysterflex",
@@ -834,7 +851,8 @@ window.WATCHES = [
     "price": 2949,
     "demoPrice": false,
     "objectPosition": "50% 50%",
-    "note": ""
+    "note": "",
+    "mrp": 4424
   },
   {
     "id": "g-shock-digital-gbd20",
@@ -877,7 +895,8 @@ window.WATCHES = [
     "price": 1499,
     "demoPrice": false,
     "objectPosition": "50% 50%",
-    "note": ""
+    "note": "",
+    "mrp": 2249
   },
   {
     "id": "whatsapp-image-2026-11-20-at-6-54-17-pm",
@@ -931,7 +950,8 @@ window.WATCHES = [
     "price": 1899,
     "demoPrice": false,
     "objectPosition": "50% 50%",
-    "note": ""
+    "note": "",
+    "mrp": 2849
   },
   {
     "id": "whatsapp-image-2026-11-24-at-7-09-41-am",
@@ -1012,7 +1032,8 @@ window.WATCHES = [
     "price": 2650,
     "demoPrice": false,
     "objectPosition": "50% 48%",
-    "note": ""
+    "note": "",
+    "mrp": 3975
   },
   {
     "id": "whatsapp-image-2026-11-24-at-9-04-28-pm",
@@ -1108,6 +1129,7 @@ window.WATCHES = [
     "price": 2650,
     "demoPrice": false,
     "objectPosition": "50% 50%",
-    "note": "• Working chronograph\n• 24 Hour clock with 12 Hour Analog\n• Date Indicator\n• Stainless steel Gold bezel\n• 100% Stainless Steel Silver Gold Bracelet\n• IGP Colour coating with no fading and rusting\n• Mineral Glass\n• Powerful original Quality stop watch chronograph Machinery"
+    "note": "• Working chronograph\n• 24 Hour clock with 12 Hour Analog\n• Date Indicator\n• Stainless steel Gold bezel\n• 100% Stainless Steel Silver Gold Bracelet\n• IGP Colour coating with no fading and rusting\n• Mineral Glass\n• Powerful original Quality stop watch chronograph Machinery",
+    "mrp": 3975
   }
 ];

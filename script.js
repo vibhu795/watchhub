@@ -166,6 +166,31 @@
     return "Price on request";
   }
 
+  function getCompareAtPrice(w) {
+    const price = Number(w?.price || 0);
+    if (typeof w?.mrp === "number" && Number.isFinite(w.mrp) && w.mrp > price) return w.mrp;
+    if (price > 0) return Math.round(price * 1.5);
+    return null;
+  }
+
+  function createPriceBlock(watch, className = "watch-info__price") {
+    const wrap = el("div", className);
+    const actual = Number(watch?.price || 0);
+    const mrp = getCompareAtPrice(watch);
+    if (actual > 0 && mrp) {
+      wrap.appendChild(el("span", "watch-sale-pill", "Sale 50% Off"));
+      const vals = el("div", "watch-price-values");
+      const oldEl = el("s", "watch-price__mrp", formatPrice(mrp));
+      oldEl.setAttribute("aria-label", `Original price ${formatPrice(mrp)}`);
+      const nowEl = el("strong", "watch-price__now", formatPrice(actual));
+      vals.append(oldEl, nowEl);
+      wrap.appendChild(vals);
+      return wrap;
+    }
+    wrap.appendChild(el("strong", "watch-price__now", formatPrice(watch?.price)));
+    return wrap;
+  }
+
   function findWatch(id) {
     return watches.find((w) => w.id === id) || null;
   }
@@ -335,7 +360,7 @@
 
     const info = el("div", "watch-info");
     info.appendChild(el("h3", "watch-info__name", watch.name));
-    info.appendChild(el("p", "watch-info__price", formatPrice(watch.price)));
+    info.appendChild(createPriceBlock(watch, "watch-info__price"));
     const addBtn = el("button", "btn-pill btn-pill--sm watch-info__add", inStock ? "Add to bag" : "Out of stock");
     addBtn.type = "button";
     addBtn.disabled = !inStock;
@@ -485,7 +510,17 @@
         thumb.alt = w.name;
         const info = el("div", "nav-search__info");
         info.appendChild(el("span", "nav-search__name", w.name));
-        info.appendChild(el("span", "nav-search__price", formatPrice(w.price)));
+        const mrp = getCompareAtPrice(w);
+        if (mrp && Number(w.price) > 0) {
+          const p = el("span", "nav-search__price");
+          const badge = el("span", "watch-sale-inline", "Sale 50% Off");
+          const oldEl = el("s", "watch-price__mrp", formatPrice(mrp));
+          const nowEl = el("strong", "watch-price__now", formatPrice(w.price));
+          p.append(badge, oldEl, nowEl);
+          info.appendChild(p);
+        } else {
+          info.appendChild(el("span", "nav-search__price", formatPrice(w.price)));
+        }
         btn.append(thumb, info);
         btn.addEventListener("click", () => {
           setSearchOpen(false);
@@ -996,7 +1031,11 @@
       $("sheet-title").parentNode.insertBefore(hotBadge, $("sheet-title"));
     }
     if (hotBadge) hotBadge.hidden = !(watch.hot && isInStock(watch));
-    $("sheet-price").textContent = formatPrice(watch.price);
+    const sheetPriceEl = $("sheet-price");
+    if (sheetPriceEl) {
+      sheetPriceEl.innerHTML = "";
+      sheetPriceEl.appendChild(createPriceBlock(watch, "sheet-price-box"));
+    }
     const note = watch.note?.trim() || "";
     $("sheet-note").textContent = note;
     $("sheet-note").hidden = !note;
@@ -1314,6 +1353,28 @@
     });
   }
 
+  function initSnowfall() {
+    if (!$("carousel-track") || $("snow-layer")) return;
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const layer = el("div", "snow-layer");
+    layer.id = "snow-layer";
+    layer.setAttribute("aria-hidden", "true");
+    const count = window.innerWidth < 640 ? 14 : 22;
+    const glyphs = ["❄", "❅", "•", "❆", "•"];
+    for (let i = 0; i < count; i++) {
+      const flake = el("span", i % 3 === 1 ? "snowflake snowflake--dot" : "snowflake", glyphs[i % glyphs.length]);
+      const left = ((i * 100) / count + ((i * 19) % 7)).toFixed(2);
+      const dur = (9.5 + (i % 6) * 1.4).toFixed(2);
+      const delay = (-((i * 1.7) % 12)).toFixed(2);
+      const sway = (((i % 2 === 0 ? 1 : -1) * (14 + (i % 4) * 8))).toFixed(0);
+      const size = i % 3 === 1 ? 6 + (i % 3) * 2 : 11 + (i % 4) * 3;
+      const alpha = (0.34 + (i % 5) * 0.1).toFixed(2);
+      flake.style.cssText = `left:${left}%;font-size:${size}px;opacity:${alpha};--snow-dur:${dur}s;--snow-delay:${delay}s;--snow-sway:${sway}px`;
+      layer.appendChild(flake);
+    }
+    document.body.appendChild(layer);
+  }
+
   window.WatchStore = { getCart, setCart, getWishlist, setWishlist, formatPrice, findWatch, openDrawer, trackEvent };
 
   const pageName = (location.pathname.split("/").pop() || "index.html").replace(/\.html$/i, "") || "home";
@@ -1322,6 +1383,7 @@
     if (e.target.closest('a[href*="wa.me/"]')) trackEvent("whatsapp_click");
   });
 
+  initSnowfall();
   initHeaderAndFooter();
   initHeroCarousel();
   initGrid();

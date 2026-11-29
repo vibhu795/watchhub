@@ -6,25 +6,27 @@
   --r-pill: 999px;
 
   --bg-primary: #ffffff;
-  --bg-secondary: #f5f5f7;
-  --bg-stage: #e8e8ed;
-  --bg-nav: rgba(255, 255, 255, 0.78);
+  --bg-secondary: #f4f7f4;
+  --bg-stage: #e7ede8;
+  --bg-nav: rgba(255, 255, 255, 0.82);
   --bg-sheet: #ffffff;
   --bg-backdrop: rgba(0, 0, 0, 0.44);
-  --bg-control: rgba(255, 255, 255, 0.88);
-  --bg-toast: rgba(29, 29, 31, 0.94);
+  --bg-control: rgba(255, 255, 255, 0.9);
+  --bg-toast: rgba(20, 42, 29, 0.95);
   --text-toast: #ffffff;
 
-  --text-primary: #1d1d1f;
-  --text-secondary: #6e6e73;
-  --accent: #0071e3;
-  --accent-link: #0066cc;
-  --accent-hover: #0077ed;
+  --text-primary: #1a201c;
+  --text-secondary: #5a655e;
+  --accent: #b91c1c;
+  --accent-link: #b91c1c;
+  --accent-hover: #991b1b;
+  --xmas-pine: #166534;
+  --xmas-gold: #b45309;
   --danger: #d92d20;
-  --border-subtle: rgba(0, 0, 0, 0.08);
-  --border-input: rgba(0, 0, 0, 0.16);
-  --shadow-nav: 0 8px 32px rgba(0, 0, 0, 0.08);
-  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.06);
+  --border-subtle: rgba(20, 83, 45, 0.11);
+  --border-input: rgba(20, 83, 45, 0.22);
+  --shadow-nav: 0 8px 32px rgba(20, 42, 29, 0.08);
+  --shadow-card: 0 12px 32px rgba(20, 42, 29, 0.06);
   --shadow-sheet: 0 32px 80px rgba(0, 0, 0, 0.24);
 
   --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", system-ui, sans-serif;
@@ -34,27 +36,29 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg-primary: #000000;
-    --bg-secondary: #1d1d1f;
-    --bg-stage: #2c2c2e;
-    --bg-nav: rgba(29, 29, 31, 0.78);
-    --bg-sheet: #1d1d1f;
-    --bg-backdrop: rgba(0, 0, 0, 0.68);
-    --bg-control: rgba(44, 44, 46, 0.9);
-    --bg-toast: rgba(245, 245, 247, 0.95);
-    --text-toast: #1d1d1f;
+    --bg-primary: #070b09;
+    --bg-secondary: #0f1612;
+    --bg-stage: #19241e;
+    --bg-nav: rgba(15, 22, 18, 0.82);
+    --bg-sheet: #101814;
+    --bg-backdrop: rgba(0, 0, 0, 0.72);
+    --bg-control: rgba(25, 36, 30, 0.92);
+    --bg-toast: rgba(245, 247, 245, 0.95);
+    --text-toast: #101814;
 
-    --text-primary: #f5f5f7;
-    --text-secondary: #a1a1a6;
-    --accent: #0071e3;
-    --accent-link: #47a3ff;
-    --accent-hover: #0a84ff;
+    --text-primary: #f4f7f5;
+    --text-secondary: #a1b0a6;
+    --accent: #dc2626;
+    --accent-link: #f87171;
+    --accent-hover: #ef4444;
+    --xmas-pine: #22c55e;
+    --xmas-gold: #fbbf24;
     --danger: #ff6961;
     --border-subtle: rgba(255, 255, 255, 0.12);
     --border-input: rgba(255, 255, 255, 0.22);
-    --shadow-nav: 0 12px 36px rgba(0, 0, 0, 0.48);
-    --shadow-card: 0 16px 36px rgba(0, 0, 0, 0.42);
-    --shadow-sheet: 0 32px 96px rgba(0, 0, 0, 0.72);
+    --shadow-nav: 0 12px 36px rgba(0, 0, 0, 0.52);
+    --shadow-card: 0 16px 36px rgba(0, 0, 0, 0.45);
+    --shadow-sheet: 0 32px 96px rgba(0, 0, 0, 0.76);
   }
 }
 
@@ -414,18 +418,56 @@ textarea {
   }
 }
 
-/* Editorial Hero + 4-Card Carousel */
+/* Editorial Hero + 4-Card Carousel (Christmas Theme) */
 .hero {
+  position: relative;
   padding-top: calc(var(--nav-offset) + 44px);
   padding-bottom: 72px;
-  background: var(--bg-primary);
+  background:
+    radial-gradient(62% 48% at 18% 8%, rgba(185, 28, 28, 0.09), transparent 70%),
+    radial-gradient(58% 48% at 84% 12%, rgba(22, 101, 52, 0.11), transparent 70%),
+    var(--bg-primary);
   text-align: center;
+}
+
+@media (prefers-color-scheme: dark) {
+  .hero {
+    background:
+      radial-gradient(62% 48% at 18% 8%, rgba(220, 38, 38, 0.15), transparent 70%),
+      radial-gradient(58% 48% at 84% 12%, rgba(22, 101, 52, 0.2), transparent 70%),
+      var(--bg-primary);
+  }
 }
 
 .hero__inner {
   display: flex;
   flex-direction: column;
   align-items: center;
+}
+
+.hero__festive-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0 0 14px;
+  padding: 6px 15px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(135deg, rgba(185, 28, 28, 0.14), rgba(217, 119, 6, 0.14));
+  border: 1px solid rgba(185, 28, 28, 0.34);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  animation: fadeLine 650ms var(--ease-reveal) both;
+}
+
+@media (prefers-color-scheme: dark) {
+  .hero__festive-badge {
+    background: linear-gradient(135deg, rgba(220, 38, 38, 0.22), rgba(251, 191, 36, 0.14));
+    border-color: rgba(248, 113, 113, 0.38);
+    color: #fca5a5;
+  }
 }
 
 .hero__eyebrow {
@@ -813,8 +855,124 @@ textarea {
 
 .watch-info__price {
   margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
   font-size: 15px;
   color: var(--text-secondary);
+}
+
+.watch-sale-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(135deg, #b91c1c, #166534);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.watch-sale-inline {
+  display: inline-block;
+  padding: 1px 6px;
+  margin-right: 6px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(135deg, #b91c1c, #166534);
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+
+.watch-price-values {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.watch-price__mrp {
+  font-size: 13px;
+  color: var(--text-secondary);
+  opacity: 0.78;
+  text-decoration: line-through;
+}
+
+.watch-price__now {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.sheet-price-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.sheet-price-box .watch-sale-pill {
+  font-size: 12px;
+  padding: 4px 12px;
+}
+
+.sheet-price-box .watch-price__mrp {
+  font-size: 17px;
+}
+
+.sheet-price-box .watch-price__now {
+  font-size: 24px;
+}
+
+/* Subtle Falling Snowflakes (Front Page) */
+.snow-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+
+.snowflake {
+  position: absolute;
+  top: -12vh;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 4px rgba(20, 83, 45, 0.25);
+  user-select: none;
+  will-change: transform;
+  animation: snowFall var(--snow-dur, 12s) linear var(--snow-delay, 0s) infinite;
+}
+
+@media (prefers-color-scheme: light) {
+  .snowflake {
+    color: rgba(148, 179, 196, 0.85);
+    text-shadow: 0 1px 2px rgba(255, 255, 255, 0.9);
+  }
+}
+
+.snowflake--dot {
+  line-height: 1;
+}
+
+@keyframes snowFall {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate3d(var(--snow-sway, 18px), 52vh, 0) rotate(180deg);
+  }
+
+  100% {
+    transform: translate3d(0, 114vh, 0) rotate(360deg);
+  }
 }
 
 .watch-info__add {
@@ -2860,6 +3018,20 @@ section[id],
 
   .watch-grid .watch-info__price {
     font-size: 12.5px;
+    gap: 3px;
+  }
+
+  .watch-grid .watch-sale-pill {
+    font-size: 9.5px;
+    padding: 2px 7px;
+  }
+
+  .watch-grid .watch-price__mrp {
+    font-size: 11px;
+  }
+
+  .watch-grid .watch-price__now {
+    font-size: 13.5px;
   }
 
   .watch-grid .watch-info__add {
@@ -2955,6 +3127,7 @@ section[id],
     scroll-behavior: auto;
   }
 
+  .hero__festive-badge,
   .hero__eyebrow,
   .hero__line,
   .hero__subtitle,
@@ -2964,6 +3137,12 @@ section[id],
     opacity: 1;
     transform: none;
     transition: none;
+  }
+
+  .snow-layer,
+  .snowflake {
+    display: none !important;
+    animation: none !important;
   }
 
   .carousel__slide,

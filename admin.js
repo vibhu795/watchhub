@@ -584,6 +584,7 @@
           ...(hot ? { hot: true } : {}),
           images: [{ fallback: imgPath, webp: [], width: jpg.width, height: jpg.height }],
           price,
+          mrp: Math.round(price * 1.5),
           demoPrice: false,
           objectPosition: "50% 50%",
           note,
@@ -654,6 +655,7 @@
         ...(hot ? { hot: true } : {}),
         images: [{ fallback: `images/${id}.jpg`, webp: variants, width: jpg.width, height: jpg.height }],
         price,
+        mrp: Math.round(price * 1.5),
         demoPrice: false,
         objectPosition: "50% 50%",
         note,
@@ -1233,7 +1235,8 @@
     }
     const nextList = catalog.map((item) => {
       if (item.id !== editingId) return item;
-      const updated = { ...item, name, gender, price: Math.round(price), inStock, note, demoPrice };
+      const roundedPrice = Math.round(price);
+      const updated = { ...item, name, gender, price: roundedPrice, mrp: Math.round(roundedPrice * 1.5), inStock, note, demoPrice };
       if (featured) updated.featured = true;
       else delete updated.featured;
       if (hot) updated.hot = true;
