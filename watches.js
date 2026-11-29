@@ -2,6 +2,51 @@
 // Replace demoPrice: true with demoPrice: false once you enter your real prices.
 window.WATCHES = [
   {
+    "id": "fossil-ladies-automatic-skeleton-silver",
+    "name": "Fossil Ladies Automatic Skeleton Watch – Silver Stainless Steel",
+    "gender": "her",
+    "source": "fossil-ladies-automatic-skeleton-silver-1.jpg",
+    "featured": true,
+    "images": [
+      {
+        "fallback": "images/fossil-ladies-automatic-skeleton-silver-1.jpg",
+        "webp": [],
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "fallback": "images/fossil-ladies-automatic-skeleton-silver-2.jpg",
+        "webp": [],
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "fallback": "images/fossil-ladies-automatic-skeleton-silver-3.jpg",
+        "webp": [],
+        "width": 819,
+        "height": 1024
+      },
+      {
+        "fallback": "images/fossil-ladies-automatic-skeleton-silver-4.jpg",
+        "webp": [],
+        "width": 768,
+        "height": 1024
+      },
+      {
+        "fallback": "images/fossil-ladies-automatic-skeleton-silver-5.jpg",
+        "webp": [],
+        "width": 1024,
+        "height": 1024
+      }
+    ],
+    "price": 2599,
+    "mrp": 3899,
+    "demoPrice": false,
+    "objectPosition": "50% 50%",
+    "note": "Crystal-studded bezel, open-heart skeleton automatic movement dial, exhibition caseback, silver stainless steel bracelet & Fossil box.",
+    "inStock": true
+  },
+  {
     "id": "tissot-prx-limited-edition-green",
     "name": "Tissot PRX Limited Edition Green",
     "gender": "him",
