@@ -347,12 +347,51 @@ textarea {
 }
 
 .mobile-menu__link {
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   padding: 12px 16px;
   text-decoration: none;
   font-size: 17px;
   font-weight: 500;
+  color: var(--text-primary);
   border-radius: var(--r-md);
+  cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
+}
+
+.mobile-menu__link::after {
+  content: "\203A";
+  font-size: 18px;
+  line-height: 1;
+  opacity: 0;
+  transform: translateX(-4px);
+  transition: opacity 150ms ease, transform 150ms ease;
+}
+
+@media (hover: hover) {
+  .mobile-menu__link:hover {
+    background: var(--accent);
+    color: #ffffff;
+  }
+
+  .mobile-menu__link:hover::after {
+    opacity: 0.9;
+    transform: translateX(0);
+  }
+}
+
+.mobile-menu__link:focus-visible,
+.mobile-menu__link:active {
+  background: var(--accent);
+  color: #ffffff;
+  outline: none;
+}
+
+.mobile-menu__link:focus-visible::after,
+.mobile-menu__link:active::after {
+  opacity: 0.9;
+  transform: translateX(0);
 }
 
 /* Pills & Buttons */
