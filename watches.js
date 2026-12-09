@@ -44,7 +44,7 @@ window.WATCHES = [
     "demoPrice": false,
     "objectPosition": "50% 50%",
     "note": "Crystal-studded bezel, open-heart skeleton automatic movement dial, exhibition caseback, silver stainless steel bracelet & Fossil box.",
-    "inStock": true
+    "inStock": false
   },
   {
     "id": "tissot-prx-limited-edition-green",
