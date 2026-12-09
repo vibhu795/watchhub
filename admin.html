@@ -14,15 +14,14 @@
   <script defer src="watches.js"></script>
   <script defer src="admin.js"></script>
 </head>
-<body>
-  <header class="nav" role="banner">
+<body class="admin-page">
+  <header class="nav nav--admin" role="banner">
     <div class="nav__bar">
       <a href="index.html" class="nav__brand" aria-label="Watch Hub storefront">
         <picture class="nav__logo-pic"><source type="image/webp" srcset="images/logo.webp"><img src="images/logo.png" alt="Watch Hub" class="nav__logo" width="240" height="160"></picture>
       </a>
-      <span class="admin-badge" id="admin-conn-badge" hidden>Not connected</span>
       <div class="nav__actions">
-        <a href="index.html" class="btn-pill btn-pill--sm btn-pill--ghost">Storefront</a>
+        <a href="index.html" class="btn-pill btn-pill--sm btn-pill--ghost">Store</a>
         <button type="button" class="btn-pill btn-pill--sm" id="open-add-watch" hidden>+ Add watch</button>
         <button type="button" class="btn-pill btn-pill--sm btn-pill--ghost" id="admin-logout-btn" hidden>Logout</button>
       </div>
@@ -61,20 +60,23 @@
       <div id="admin-workspace" hidden>
         <div class="admin-head">
           <div>
-            <h1 class="page-title" style="font-size:clamp(28px,5vw,42px)">Admin Panel</h1>
-            <p class="page-lead" style="margin-bottom:0">Track website traffic, customer orders, popular watches, and live inventory.</p>
+            <div class="admin-head__title-row">
+              <h1 class="page-title" style="font-size:clamp(26px,5vw,38px)">Admin Panel</h1>
+              <span class="admin-badge" id="admin-conn-badge" hidden>Not connected</span>
+            </div>
+            <p class="admin-head__sub">Analytics, orders &amp; live inventory.</p>
           </div>
           <div class="admin-head__actions">
-            <button type="button" class="text-link" id="admin-refresh-btn">Refresh data</button>
-            <button type="button" class="text-link" id="toggle-setup-btn" hidden>GitHub settings</button>
+            <button type="button" class="btn-pill btn-pill--sm btn-pill--ghost" id="admin-refresh-btn">Refresh</button>
+            <button type="button" class="btn-pill btn-pill--sm btn-pill--ghost" id="toggle-setup-btn" hidden>GitHub</button>
           </div>
         </div>
 
         <div class="admin-tabs" role="tablist" aria-label="Admin sections">
-          <button type="button" class="filter-pill is-active" id="admin-tab-overview" role="tab" aria-selected="true" data-admin-tab="overview">Overview &amp; Analytics</button>
+          <button type="button" class="filter-pill is-active" id="admin-tab-overview" role="tab" aria-selected="true" data-admin-tab="overview">Overview</button>
           <button type="button" class="filter-pill" id="admin-tab-orders" role="tab" aria-selected="false" data-admin-tab="orders">Orders <span id="admin-orders-tab-count"></span></button>
-          <button type="button" class="filter-pill" id="admin-tab-inventory" role="tab" aria-selected="false" data-admin-tab="inventory">Inventory CRM</button>
-          <button type="button" class="filter-pill" id="admin-tab-gallery" role="tab" aria-selected="false" data-admin-tab="gallery">Photo Gallery</button>
+          <button type="button" class="filter-pill" id="admin-tab-inventory" role="tab" aria-selected="false" data-admin-tab="inventory">Inventory</button>
+          <button type="button" class="filter-pill" id="admin-tab-gallery" role="tab" aria-selected="false" data-admin-tab="gallery">Gallery</button>
         </div>
 
         <div class="banner banner--error" id="admin-error" role="alert" hidden>
@@ -141,7 +143,7 @@
               <button type="button" class="filter-pill" data-order-filter="Cancelled">Cancelled</button>
             </div>
             <div class="filter-controls">
-              <input class="field__input" id="orders-search" type="search" placeholder="Search order ID, name, phone, UTR..." style="max-width:260px;padding:9px 14px;font-size:14px">
+              <input class="field__input admin-search-input" id="orders-search" type="search" placeholder="Search order ID, name, phone, UTR...">
               <button type="button" class="btn-pill btn-pill--sm btn-pill--ghost" id="export-orders-btn">Export CSV</button>
             </div>
           </div>
@@ -189,7 +191,7 @@
                 <button type="button" class="filter-pill" data-filter="in">In Stock</button>
                 <button type="button" class="filter-pill" data-filter="out">Out of Stock</button>
               </div>
-              <input class="field__input" id="admin-search" type="search" placeholder="Search watches..." style="max-width:260px;padding:9px 14px;font-size:14px">
+              <input class="field__input admin-search-input" id="admin-search" type="search" placeholder="Search watches...">
             </div>
 
             <div class="admin-list" id="admin-list"></div>
