@@ -1359,10 +1359,16 @@
     const layer = el("div", "snow-layer");
     layer.id = "snow-layer";
     layer.setAttribute("aria-hidden", "true");
-    const count = window.innerWidth < 640 ? 14 : 22;
-    const glyphs = ["❄", "❅", "•", "❆", "•"];
+    const count = window.innerWidth < 640 ? 14 : 24;
+    const glyphs = ["❄", "✦", "❅", "•", "✧", "❆", "•"];
     for (let i = 0; i < count; i++) {
-      const flake = el("span", i % 3 === 1 ? "snowflake snowflake--dot" : "snowflake", glyphs[i % glyphs.length]);
+      const glyph = glyphs[i % glyphs.length];
+      const cls = glyph === "✦" || glyph === "✧"
+        ? "snowflake snowflake--gold"
+        : glyph === "•"
+          ? "snowflake snowflake--dot"
+          : "snowflake";
+      const flake = el("span", cls, glyph);
       const left = ((i * 100) / count + ((i * 19) % 7)).toFixed(2);
       const dur = (9.5 + (i % 6) * 1.4).toFixed(2);
       const delay = (-((i * 1.7) % 12)).toFixed(2);

@@ -439,6 +439,7 @@
   /* ---------- Inventory CRM (GitHub + Local) ---------- */
   async function ghFetch(endpoint, opts = {}) {
     const res = await fetch(`https://api.github.com/repos/${gh.repo}${endpoint}`, {
+      cache: "no-store",
       ...opts,
       headers: {
         Accept: "application/vnd.github+json",
@@ -516,6 +517,7 @@
       renderOverview();
       showStatus("Saved to GitHub. Live storefront updates in ~30 seconds.");
     } catch (err) {
+      $("admin-status").hidden = true;
       showError(err.message || "Failed to save changes.");
     } finally {
       busy = false;
@@ -710,6 +712,7 @@
       renderOverview();
       showStatus(`Added "${name}". Live storefront updates in ~30 seconds.`);
     } catch (err) {
+      $("admin-status").hidden = true;
       showError(err.message || "Could not upload watch.");
     } finally {
       busy = false;
